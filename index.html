@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRICSTONES (bricstones.com) | 설비·철거 정밀 가치평가 & 실시간 시세 터미널</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans KR', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              bg: '#090d16',
+              card: '#111827',
+              border: '#1f2937',
+              accent: '#f59e0b',
+              accentHover: '#d97706',
+              up: '#10b981',
+              down: '#ef4444',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f3f4f6;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+    .mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 42s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #263248; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b4d6b; }
+  </style>
+</head>
+<body class="bg-brand-bg text-gray-100 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- 1. TOP BLOOMBERG-STYLE LIVE TICKER -->
+  <div class="bg-[#05080f] border-b border-gray-800/90 text-xs sticky top-0 z-50">
+    <div class="flex items-center justify-between px-3 py-1.5 max-w-[1440px] mx-auto gap-2">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold tracking-wider text-[11px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          LIVE TERMINAL
+        </span>
+        <span class="hidden md:inline text-gray-400 text-[11px] mono-num">bricstones.com · PIN 1148</span>
+      </div>
+      <div class="overflow-hidden flex-1">
+        <div id="liveTickerTrack" class="ticker-track gap-6 mono-num text-[11px]"></div>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 shrink-0 text-[11px]">
+        <span class="text-gray-400">직통</span>
+        <a href="tel:01054435857" class="text-amber-400 font-bold mono-num hover:underline">010-5443-5857</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MAIN NAVIGATION -->
+  <header class="bg-brand-bg/95 backdrop-blur border-b border-gray-800 sticky top-[33px] z-40">
+    <div class="max-w-[1440px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 text-gray-950 font-black flex items-center justify-center text-lg shadow-lg shadow-amber-500/20">
+          B
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-black text-lg tracking-tight text-white">BRICSTONES</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded bg-gray-800 text-amber-400 font-semibold">bricstones.com</span>
+          </div>
+          <p class="text-[11px] text-gray-400">설비 가치평가 가이드라인 · 공장 철거 상계 · 직거래 플랫폼</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-gray-300">
+        <a href="#valuation" class="hover:text-amber-400 transition">정밀 가치평가</a>
+        <a href="#market-terminal" class="hover:text-amber-400 transition">실시간 시세·단가</a>
+        <a href="#demolition-calc" class="hover:text-amber-400 transition">철거금 산출기</a>
+        <a href="#gallery-section" class="hover:text-amber-400 transition">현장 갤러리(90장)</a>
+        <a href="#ai-estimate" class="hover:text-amber-400 transition">AI 30초 가견적</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openOwnerModal()" class="px-3 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+          <span>🔒</span>
+          <span>대표님 전용 (나만 보는 칸)</span>
+        </button>
+        <a href="#ai-estimate" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-gray-950 text-xs font-extrabold transition shadow">
+          30초 가견적 신청
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. HERO & MACRO SUMMARY -->
+  <section id="top" class="relative overflow-hidden border-b border-gray-800 bg-gradient-to-b from-[#0d1526] to-brand-bg">
+    <div class="max-w-[1440px] mx-auto px-4 py-10 lg:py-14 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold">
+            설비 가치평가 가이드라인 · 6대 표준 카테고리
+          </span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
+            철거비 상계 · 현금 역정산 지원
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-black leading-tight text-white">
+          공장 철거·설비 매입부터 원상복구까지,<br />
+          <span class="text-amber-400">실시간 시세·수율 기반 정밀 가치평가</span>로 제값 정산
+        </h1>
+
+        <p class="text-gray-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+          중간 브로커와 불투명한 통고철 후려치기를 배제했습니다. LME 비철·희토류·금리·환율 지표와 규격별 동 수율, 현장 철거 원가(전선 400원/kg · 고철 80원/kg)를 투명하게 반영해 <strong>AI 30초 가견적 및 카톡·이메일·SMS 즉시 피드백</strong>을 제공합니다.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#ai-estimate" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20">
+            AI 30초 가견적 받기 →
+          </a>
+          <a href="#demolition-calc" class="px-5 py-3 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-white font-bold text-sm transition">
+            복합 공장 철거금 계산기
+          </a>
+          <a href="#gallery-section" class="px-5 py-3 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 font-bold text-sm transition">
+            90장 현장 다큐 갤러리 보기
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+        <div class="p-4 rounded-xl bg-brand-card border border-gray-800">
+          <div class="text-[11px] text-gray-400">LME 전기동 (현물 기준)</div>
+          <div id="heroCopperPrice" class="text-xl font-bold text-white mono-num mt-1">$12,230 /t</div>
+          <div class="text-xs text-emerald-400 mono-num mt-1">상동 기준가 연동 · 325SQ 84%</div>
+        </div>
+        <div class="p-4 rounded-xl bg-brand-card border border-gray-800">
+          <div class="text-[11px] text-gray-400">한국은행 기준금리 / 환율</div>
+          <div class="text-xl font-bold text-white mono-num mt-1">3.00% <span class="text-sm text-amber-400">/ ₩1,334.4</span></div>
+          <div class="text-xs text-gray-400 mt-1">2~3개월 단기 회전·수출 기준</div>
+        </div>
+        <div class="p-4 rounded-xl bg-brand-card border border-gray-800">
+          <div class="text-[11px] text-gray-400">현장 철거 원가 기준</div>
+          <div class="text-base font-bold text-amber-300 mono-num mt-1">전선 400원 · 고철 80원</div>
+          <div class="text-xs text-gray-400 mt-1">/kg 작업원가 기준 순가치 산출</div>
+        </div>
+        <div class="p-4 rounded-xl bg-brand-card border border-gray-800">
+          <div class="text-[11px] text-gray-400">글로벌 산업기계 시장</div>
+          <div class="text-xl font-bold text-emerald-400 mono-num mt-1">$7,650억+</div>
+          <div class="text-xs text-gray-400 mt-1">리퍼비시·즉시 반출 수요 강세</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 6 CATEGORIES PRECISION VALUATION -->
+  <section id="valuation" class="max-w-[1440px] mx-auto px-4 py-12 border-b border-gray-800/80">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">6-CATEGORY BENCHMARK</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">6대 표준 카테고리 정밀 가치평가 기준</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-gray-400">
+        현장 통매각 손실을 막기 위해 기계·동력·배전·PCB·중고자재·스크랩을 6개 코드로 분류합니다.
+      </p>
+    </div>
+
+    <div id="categoryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- 5. BLOOMBERG-STYLE TERMINAL & INSTANT PRICE SIMULATOR -->
+  <section id="market-terminal" class="max-w-[1440px] mx-auto px-4 py-12 border-b border-gray-800/80">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">BRICSTONES MARKET INDEX</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">실시간 호가·단가 터미널 & 즉시 시뮬레이터</h2>
+      </div>
+      <div class="flex flex-wrap gap-1.5" id="terminalTabs"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6">
+      <!-- Left: Index Quote Board -->
+      <div class="lg:col-span-7 bg-brand-card border border-gray-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-800">
+          <div>
+            <h3 id="activeCategoryTitle" class="text-lg font-bold text-white">공작·생산 중고기계 (BS-MCH)</h3>
+            <p id="activeCategoryFormula" class="text-xs text-amber-300 mono-num mt-0.5"></p>
+          </div>
+          <span id="activeCategoryBadge" class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 text-xs font-bold mono-num"></span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-gray-800 text-gray-400">
+                <th class="py-2.5 pr-3">등급 / 세부 품목</th>
+                <th class="py-2.5 px-3">평가·연동 기준</th>
+                <th class="py-2.5 px-3 text-right">기준 단가</th>
+                <th class="py-2.5 pl-3 text-right">변동</th>
+              </tr>
+            </thead>
+            <tbody id="quoteTableBody" class="divide-y divide-gray-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right: Instant Unit Price Simulator -->
+      <div class="lg:col-span-5 bg-brand-card border border-gray-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-white">즉시 단가 시뮬레이터</h3>
+            <span class="text-[11px] text-gray-400 mono-num">REAL-TIME CALC</span>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">카테고리 선택</label>
+            <select id="simCategory" onchange="updateSimulator()" class="w-full px-3 py-2.5 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white focus:border-amber-500 focus:outline-none"></select>
+          </div>
+
+          <div id="simCableExtra" class="hidden grid-cols-2 gap-3 p-3 rounded-xl bg-gray-900/90 border border-amber-500/30">
+            <div>
+              <label class="block text-[11px] text-amber-300 mb-1">케이블 규격 (SQ)</label>
+              <select id="simSqSelect" onchange="updateSimulator()" class="w-full px-2.5 py-2 rounded-lg bg-gray-950 border border-gray-700 text-xs text-white mono-num"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-amber-300 mb-1">상동 현시세 (원/kg)</label>
+              <input id="simSangdongPrice" type="number" value="16500" step="100" oninput="updateSimulator()" class="w-full px-2.5 py-2 rounded-lg bg-gray-950 border border-gray-700 text-xs text-white mono-num" />
+            </div>
+            <div class="col-span-2 text-[11px] text-gray-300 flex justify-between mono-num">
+              <span id="simSqYieldInfo">적용 수율: 84% (325SQ 피복 2.9kg 기준)</span>
+              <span id="simSqNetUnit" class="text-emerald-400 font-bold">적용단가: 13,860원/kg</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">등급 / 옵션</label>
+              <select id="simGrade" onchange="updateSimulator()" class="w-full px-3 py-2.5 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white focus:border-amber-500 focus:outline-none"></select>
+            </div>
+            <div>
+              <label id="simQtyLabel" class="block text-xs text-gray-400 mb-1">수량 / 중량 (kg)</label>
+              <input id="simQty" type="number" value="1000" min="1" oninput="updateSimulator()" class="w-full px-3 py-2.5 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white mono-num focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-gray-950 border border-gray-800 space-y-1.5">
+            <div class="flex justify-between text-xs text-gray-400">
+              <span>적용 기준단가</span>
+              <span id="simUnitPriceText" class="mono-num text-gray-200">0원</span>
+            </div>
+            <div class="flex justify-between text-xs text-gray-400">
+              <span id="simCostNoteLabel">현장 작업·차감 원가</span>
+              <span id="simCostNoteText" class="mono-num text-amber-300">0원</span>
+            </div>
+            <div class="pt-2 border-t border-gray-800 flex items-baseline justify-between">
+              <span class="text-xs font-bold text-gray-300">예상 매입·정산 금액</span>
+              <span id="simTotalResult" class="text-2xl font-black text-amber-400 mono-num">0원</span>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="sendSimulatorToEstimate()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-extrabold text-sm transition cursor-pointer">
+          이 조건으로 AI 30초 가견적 넘기기 →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. COMPOSITE FACTORY DEMOLITION CALCULATOR -->
+  <section id="demolition-calc" class="max-w-[1440px] mx-auto px-4 py-12 border-b border-gray-800/80">
+    <div class="mb-6">
+      <span class="text-xs font-bold uppercase tracking-wider text-amber-400">COMPOSITE DEMOLITION & OFFSET</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">복합 공장 철거금 산출표 계산기</h2>
+      <p class="text-xs sm:text-sm text-gray-400 mt-1">
+        공장 평수·구조·철거 범위와 회수 고철·폐전선(원가 80원/kg · 400원/kg 반영), 중고기계 매입 상계액을 한 번에 계산합니다.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 bg-brand-card border border-gray-800 rounded-2xl p-5 grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">공장 면적 (평)</label>
+          <input id="demoArea" type="number" value="300" min="10" oninput="calcDemolition()" class="w-full px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white mono-num" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">건물 구조·철거 복합 단가 (원/평)</label>
+          <input id="demoUnitCost" type="number" value="150000" step="10000" oninput="calcDemolition()" class="w-full px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white mono-num" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">부대·폐기물·장비비 (원)</label>
+          <input id="demoExtraCost" type="number" value="9000000" step="500000" oninput="calcDemolition()" class="w-full px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white mono-num" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">중고기계·배전반 매입 상계액 (원)</label>
+          <input id="demoMachineryOffset" type="number" value="15000000" step="500000" oninput="calcDemolition()" class="w-full px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white mono-num" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">예상 고철 중량 (kg) · 원가 80원/kg</label>
+          <input id="demoScrapKg" type="number" value="40000" step="1000" oninput="calcDemolition()" class="w-full px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white mono-num" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">고철 매각단가 (원/kg)</label>
+          <input id="demoScrapPrice" type="number" value="380" step="10" oninput="calcDemolition()" class="w-full px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white mono-num" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">예상 폐전선 중량 (kg) · 원가 400원/kg</label>
+          <input id="demoCableKg" type="number" value="1500" step="100" oninput="calcDemolition()" class="w-full px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white mono-num" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">폐전선 적용단가 (원/kg · 325SQ 84%=13,860)</label>
+          <input id="demoCablePrice" type="number" value="13860" step="100" oninput="calcDemolition()" class="w-full px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white mono-num" />
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-brand-card border border-gray-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-gray-800 text-gray-400">
+                <th class="py-2 text-left">산출 항목</th>
+                <th class="py-2 text-right">금액 (원)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800/70 mono-num">
+              <tr>
+                <td class="py-2 text-gray-300">① 기본 복합 철거비</td>
+                <td id="outDemoBase" class="py-2 text-right text-white">+45,000,000원</td>
+              </tr>
+              <tr>
+                <td class="py-2 text-gray-300">② 부대·폐기물·장비비</td>
+                <td id="outDemoExtra" class="py-2 text-right text-white">+9,000,000원</td>
+              </tr>
+              <tr>
+                <td class="py-2 text-emerald-300">③ 고철 회수 순가치 (매각가 − 80원 차감)</td>
+                <td id="outDemoScrap" class="py-2 text-right text-emerald-400">-12,000,000원</td>
+              </tr>
+              <tr>
+                <td class="py-2 text-emerald-300">④ 폐전선 회수 순가치 (단가 − 400원 차감)</td>
+                <td id="outDemoCable" class="py-2 text-right text-emerald-400">-20,190,000원</td>
+              </tr>
+              <tr>
+                <td class="py-2 text-emerald-300">⑤ 중고기계·배전반 매입 상계액</td>
+                <td id="outDemoMach" class="py-2 text-right text-emerald-400">-15,000,000원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="demoFinalBox" class="p-4 rounded-xl bg-gray-950 border border-amber-500/40 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div id="demoFinalLabel" class="text-xs font-bold text-amber-300">최종 순철거금 (발주처 청구 예상)</div>
+            <div id="demoFinalSub" class="text-[11px] text-gray-400 mt-0.5">회수 스크랩·기계 상계가 반영된 실부담 기준</div>
+          </div>
+          <div id="demoFinalAmount" class="text-2xl font-black text-white mono-num">6,810,000원</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 9 CATEGORIES x 10 PHOTOS = 90 DOCUMENTARY GALLERY -->
+  <section id="gallery-section" class="max-w-[1440px] mx-auto px-4 py-12 border-b border-gray-800/80">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">90 DOCUMENTARY FIELD FRAMES</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">9개 카테고리 × 각 10장 (총 90장) 시사 현장 갤러리</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-gray-400">카테고리를 선택하거나 사진을 클릭하면 크게 볼 수 있습니다.</p>
+    </div>
+
+    <div id="galleryCategoryFilter" class="flex flex-wrap gap-2 mb-6"></div>
+    <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+  </section>
+
+  <!-- 8. AI 30s INSTANT ESTIMATE + KAKAO / EMAIL / SMS FEEDBACK -->
+  <section id="ai-estimate" class="max-w-[1440px] mx-auto px-4 py-12">
+    <div class="mb-6">
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">30-SEC INSTANT AI RESPONSE</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">AI 30초 가견적 신청 & 카톡·이메일·SMS 즉시 피드백</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6">
+      <form id="estimateForm" onsubmit="handleEstimateSubmit(event)" class="lg:col-span-6 bg-brand-card border border-gray-800 rounded-2xl p-5 space-y-4">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1.5">접수 유형</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <label class="cursor-pointer">
+              <input type="radio" name="reqType" value="공장 철거 + 설비 상계" checked class="peer sr-only" />
+              <div class="p-2.5 rounded-lg bg-gray-900 border border-gray-700 peer-checked:border-amber-500 peer-checked:text-amber-300 text-center font-bold">철거+상계</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="reqType" value="중고기계·설비 매입" class="peer sr-only" />
+              <div class="p-2.5 rounded-lg bg-gray-900 border border-gray-700 peer-checked:border-amber-500 peer-checked:text-amber-300 text-center font-bold">기계매입</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="reqType" value="배전반·모터·PCB·전선" class="peer sr-only" />
+              <div class="p-2.5 rounded-lg bg-gray-900 border border-gray-700 peer-checked:border-amber-500 peer-checked:text-amber-300 text-center font-bold">부품·전선</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="reqType" value="단기 회전·매각 상담" class="peer sr-only" />
+              <div class="p-2.5 rounded-lg bg-gray-900 border border-gray-700 peer-checked:border-amber-500 peer-checked:text-amber-300 text-center font-bold">현장·정산</div>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">업체명 / 성함 *</label>
+            <input id="estName" type="text" required placeholder="예: ○○정밀 김부장" class="w-full px-3 py-2.5 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">휴대폰 번호 (카톡·SMS 수신) *</label>
+            <input id="estPhone" type="tel" required placeholder="010-0000-0000" class="w-full px-3 py-2.5 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white mono-num" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">이메일 (견적서·리포트 수신)</label>
+            <input id="estEmail" type="email" placeholder="buyer@company.co.kr" class="w-full px-3 py-2.5 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">현장 위치 / 규모 (평·톤수)</label>
+            <input id="estLocation" type="text" placeholder="예: 시화공단 · 250평 철골" class="w-full px-3 py-2.5 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">주요 설비·자재·현장 내용 *</label>
+          <textarea id="estDetail" rows="3" required placeholder="예: CNC 선반 2대, 30kW 인버터 4대, 325SQ 간선 약 800kg, 고철 약 20톤 철거 및 상계 문의" class="w-full px-3 py-2.5 rounded-lg bg-gray-900 border border-gray-700 text-sm text-white"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-black text-sm transition cursor-pointer">
+          AI 30초 가견적 산출 & 카톡·이메일·SMS 즉시 발송
+        </button>
+      </form>
+
+      <div class="lg:col-span-6 bg-brand-card border border-gray-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div id="feedbackPlaceholder" class="my-auto text-center py-10 space-y-2">
+          <div class="text-3xl">⚡</div>
+          <div class="text-sm font-bold text-gray-200">가견적 신청 즉시 3대 채널 피드백이 생성됩니다</div>
+          <p class="text-xs text-gray-400 max-w-md mx-auto">
+            카카오톡 알림톡 요약 카드, 이메일 정밀 가치평가 리포트, SMS 즉시 접수 확인 메시지가 자동으로 구성됩니다.
+          </p>
+        </div>
+
+        <div id="feedbackResult" class="hidden space-y-3">
+          <div class="p-4 rounded-xl bg-[#fee500] text-gray-950 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-black">
+              <span>💬 카카오톡 알림톡 · BRICSTONES</span>
+              <span id="fbTime" class="mono-num">방금 전</span>
+            </div>
+            <div id="fbKakaoBody" class="text-xs font-medium leading-relaxed whitespace-pre-line"></div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-gray-950 border border-gray-800 space-y-1">
+              <div class="font-bold text-amber-300">✉️ 이메일 리포트 발송됨</div>
+              <div id="fbEmailTo" class="text-gray-400 mono-num truncate"></div>
+              <p id="fbEmailSummary" class="text-gray-300 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-gray-950 border border-gray-800 space-y-1">
+              <div class="font-bold text-emerald-400">📱 SMS 문자 피드백</div>
+              <div id="fbSmsTo" class="text-gray-400 mono-num"></div>
+              <p id="fbSmsBody" class="text-gray-300 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-gray-800 bg-[#05080f] py-8 px-4 text-xs text-gray-400">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="font-bold text-white text-sm">BRICSTONES (bricstones.com)</div>
+        <p class="mt-1">설비 가치평가 가이드라인 · 복합 공장 철거 상계 · 중고기계·부품·스크랩 직거래</p>
+      </div>
+      <div class="text-left sm:text-right mono-num space-y-1">
+        <div>TEL: <a href="tel:01054435857" class="text-amber-400 hover:underline">010-5443-5857</a></div>
+        <div>MAIL: info@bricstones.com · estimate@bricstones.com</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OWNER PRIVATE PANEL MODAL (PIN: 1148) -->
+  <div id="ownerModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-brand-card border border-amber-500/40 p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+        <div>
+          <span class="text-[11px] font-bold text-amber-400 mono-num">PRIVATE OWNER VAULT · PIN 1148</span>
+          <h3 class="text-xl font-black text-white">대표님 전용 (나만 보는 칸)</h3>
+        </div>
+        <button onclick="closeOwnerModal()" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-200 cursor-pointer">닫기 ✕</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="ownerPinGate" class="py-8 text-center space-y-4 max-w-sm mx-auto">
+        <div class="text-3xl">🔐</div>
+        <div class="text-sm font-bold text-white">대표님 전용 비밀번호(PIN)를 입력하세요</div>
+        <input id="ownerPinInput" type="password" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter') verifyOwnerPin()" class="w-full px-4 py-3 rounded-xl bg-gray-950 border border-gray-700 text-center text-lg tracking-[0.5em] text-amber-400 mono-num focus:border-amber-500 focus:outline-none" />
+        <p id="ownerPinError" class="text-xs text-red-400 hidden">비밀번호가 일치하지 않습니다.</p>
+        <button onclick="verifyOwnerPin()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-black text-sm cursor-pointer">
+          전용 패널 열기
+        </button>
+      </div>
+
+      <!-- Unlocked Content -->
+      <div id="ownerUnlockedBody" class="hidden space-y-6">
+        <div class="flex items-center justify-between bg-gray-950 border border-gray-800 rounded-xl p-3.5 text-xs">
+          <span class="text-emerald-400 font-bold">✓ 인증 완료 (PIN 1148) · 현장 원가: 전선 400원/kg · 고철 80원/kg</span>
+          <button onclick="lockOwnerPanel()" class="px-3 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold cursor-pointer">재잠금</button>
+        </div>
+
+        <!-- Category Rearrangement Memo -->
+        <div class="bg-gray-950 border border-gray-800 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-amber-300">카테고리 재배치 및 운영 메모 (브라우저 자동 저장)</h4>
+            <span id="ownerMemoSavedMsg" class="text-[11px] text-emerald-400"></span>
+          </div>
+          <textarea id="ownerCategoryMemo" rows="3" oninput="saveOwnerMemo()" placeholder="예: 1순위 전기·배전반(인버터·ACB·부스바), 2순위 폐전선(325SQ 84% 기준), 3순위 중고기계..." class="w-full px-3 py-2 rounded-lg bg-gray-900 border border-gray-700 text-xs text-white"></textarea>
+        </div>
+
+        <!-- SQ Yield Reference Table -->
+        <div class="bg-gray-950 border border-gray-800 rounded-xl p-4 space-y-2">
+          <h4 class="text-sm font-bold text-white">전선 규격(SQ)별 수율 & 상동(16,500원) 기준표 (325SQ 피복 2.9kg = 84% 기준)</h4>
+          <div class="overflow-x-auto max-h-64">
+            <table class="w-full text-xs text-left border-collapse mono-num">
+              <thead class="sticky top-0 bg-gray-900 text-gray-400">
+                <tr>
+                  <th class="py-2 px-2">규격</th>
+                  <th class="py-2 px-2">1m 기준중량</th>
+                  <th class="py-2 px-2">수율</th>
+                  <th class="py-2 px-2 text-right">16,500원 기준단가</th>
+                  <th class="py-2 px-2 text-right">400원 원가 차감 후</th>
+                </tr>
+              </thead>
+              <tbody id="ownerSqTableBody" class="divide-y divide-gray-800/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR 90 GALLERY PHOTOS -->
+  <div id="lightboxModal" onclick="if(event.target===this) closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 items-center justify-center p-4">
+    <div class="max-w-3xl w-full bg-brand-card border border-gray-700 rounded-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-gray-800">
+        <span id="lightboxCaption" class="text-xs sm:text-sm font-bold text-white"></span>
+        <button onclick="closeLightbox()" class="px-2.5 py-1 rounded bg-gray-800 text-xs text-gray-200 cursor-pointer">닫기 ✕</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[70vh] object-cover bg-gray-950" />
+    </div>
+  </div>
+
+  <script>
+    const OWNER_PIN = "1148";
+    const WIRE_WORK_COST_PER_KG = 400;
+    const SCRAP_WORK_COST_PER_KG = 80;
+
+    const SQ_YIELD_TABLE = [
+      { sq: "16 SQ", wt1m: "0.21kg", yieldPct: 65 },
+      { sq: "25 SQ", wt1m: "0.30kg", yieldPct: 69 },
+      { sq: "35 SQ", wt1m: "0.40kg", yieldPct: 72 },
+      { sq: "50 SQ", wt1m: "0.55kg", yieldPct: 75 },
+      { sq: "70 SQ", wt1m: "0.75kg", yieldPct: 77 },
+      { sq: "95 SQ", wt1m: "0.98kg", yieldPct: 78 },
+      { sq: "120 SQ", wt1m: "1.20kg", yieldPct: 79 },
+      { sq: "150 SQ", wt1m: "1.48kg", yieldPct: 80 },
+      { sq: "185 SQ", wt1m: "1.78kg", yieldPct: 81 },
+      { sq: "240 SQ", wt1m: "2.25kg", yieldPct: 82 },
+      { sq: "300 SQ", wt1m: "2.70kg", yieldPct: 83 },
+      { sq: "325 SQ", wt1m: "2.90kg", yieldPct: 84 },
+      { sq: "400 SQ", wt1m: "3.55kg", yieldPct: 85 },
+      { sq: "500 SQ", wt1m: "4.40kg", yieldPct: 86 }
+    ];
+
+    const CATEGORIES = [
+      {
+        code: "BS-MCH",
+        catId: "CAT-01",
+        name: "공작·생산 중고기계",
+        unitLabel: "대수 (대)",
+        formula: "설비 기준가 = 신품가 × (1 - 감가율) × 수출·수급 지수",
+        badge: "IDX 114.20 (+1.8%)",
+        summary: "CNC 선반, 머시닝센터, 프레스, 사출·압출기, 컴프레셔 등 연식·시운전·수출 수요 기반 평가",
+        quotes: [
+          { item: "A+급 설비 (5년 이내·시운전 가능)", basis: "신품가 45~60% 기준", price: 38000000, unit: "원/대", chg: "+2.1%", up: true },
+          { item: "A급 설비 (5~10년·정상 가동)", basis: "신품가 30~45% 기준", price: 18500000, unit: "원/대", chg: "+1.2%", up: true },
+          { item: "B급 설비 (수리·오버홀 대상)", basis: "신품가 15~28% 기준", price: 7200000, unit: "원/대", chg: "-0.4%", up: false },
+          { item: "C급 해체용 (부품·중량 기준)", basis: "해체·상차 원가 반영", price: 1450000, unit: "원/대", chg: "+0.8%", up: true }
+        ]
+      },
+      {
+        code: "BS-MTR",
+        catId: "CAT-02",
+        name: "구동·동력 모터류",
+        unitLabel: "중량 (kg) / 대수",
+        formula: "모터 기준가 = (LME 전기동 시세 연동) + 희토류·절연·베어링 상태",
+        badge: "IDX 121.65 (+2.9%)",
+        summary: "서보모터, 감속모터, IE3 인덕션 모터, 동권선 폐모터 실시간 시세 및 재사용 평가",
+        quotes: [
+          { item: "서보·정밀 감속모터 (정상 가동)", basis: "네오디뮴·엔코더 양호", price: 240000, unit: "원/대", chg: "+3.4%", up: true },
+          { item: "고효율 인덕션 모터 (IE3 정상)", basis: "중형 표준 환산", price: 145000, unit: "원/대", chg: "+1.5%", up: true },
+          { item: "폐모터 — 동권선 100% 정품", basis: "LME 전기동 시세 추종", price: 1650, unit: "원/kg", chg: "+2.6%", up: true },
+          { item: "폐모터 — 대형·감속기 혼합", basis: "주물·동 비중 반영", price: 1120, unit: "원/kg", chg: "+0.9%", up: true }
+        ]
+      },
+      {
+        code: "BS-ELEC",
+        catId: "CAT-03",
+        name: "전기·배전반 기기",
+        unitLabel: "개/대 (ea)",
+        formula: "배전반 핵심기기 = 용량(kW/AF) · 메이커 · 소손 여부 · 은/동 함량",
+        badge: "IDX 118.40 (+2.2%)",
+        summary: "인버터, 기중차단기(ACB), 배선용차단기(MCCB), 마그네트(MC), 변압기, 구리 부스바",
+        quotes: [
+          { item: "산업용 인버터 (메이저 정상품)", basis: "용량·상태 기준 평균", price: 480000, unit: "원/대", chg: "+2.8%", up: true },
+          { item: "기중차단기 ACB (인출형 정상)", basis: "1000AF~ 기준 평균", price: 520000, unit: "원/대", chg: "+1.9%", up: true },
+          { item: "배선용차단기 MCCB (중대형)", basis: "은접점·재사용 기준", price: 55000, unit: "원/개", chg: "+1.1%", up: true },
+          { item: "구리 부스바 / 폐차단기", basis: "동·은 시세 연동", price: 14800, unit: "원/kg", chg: "+2.4%", up: true }
+        ]
+      },
+      {
+        code: "BS-PCB",
+        catId: "CAT-04",
+        name: "제어·전자 PCB·자동화",
+        unitLabel: "중량 (kg)",
+        formula: "PCB 기준가 = 제어모듈 재사용가 또는 금·팔라듐·동 함량 등급 단가",
+        badge: "IDX 109.80 (+1.4%)",
+        summary: "PLC 모듈, 서보드라이브, HMI 터치판넬, 통신·금도금 다층 PCB 및 산업용 기판",
+        quotes: [
+          { item: "A급 통신·서버·금도금 기판", basis: "귀금속·다층 함량 기준", price: 18500, unit: "원/kg", chg: "+2.0%", up: true },
+          { item: "B급 산업용 제어·파워 보드", basis: "산업기계 제어기판", price: 6800, unit: "원/kg", chg: "+1.1%", up: true },
+          { item: "C급 일반 혼합 기판", basis: "표준 파쇄 등급", price: 1900, unit: "원/kg", chg: "-0.3%", up: false }
+        ]
+      },
+      {
+        code: "BS-MAT",
+        catId: "CAT-05",
+        name: "산업·건축 중고자재",
+        unitLabel: "중량 (kg)",
+        formula: "중고자재 기준가 = 규격·직진도·재사용성 기준 (신재 대비 35~55%)",
+        badge: "IDX 105.10 (+0.7%)",
+        summary: "H빔, 각관, 잔넬, SUS 배관·판재, 복공판, 시스템 가설재, 중량랙 현장 직공급",
+        quotes: [
+          { item: "재사용 H빔·구조용 강재", basis: "규격·상태 양호 기준", price: 680, unit: "원/kg", chg: "+0.9%", up: true },
+          { item: "SUS 304 자재·파이프·판재", basis: "재사용·고재 병행", price: 1750, unit: "원/kg", chg: "+1.3%", up: true },
+          { item: "복공판·가설·랙 자재", basis: "현장 재투입 기준", price: 540, unit: "원/kg", chg: "+0.4%", up: true }
+        ]
+      },
+      {
+        code: "BS-SCRAP",
+        catId: "CAT-06",
+        name: "비철·스크랩·폐전선",
+        unitLabel: "중량 (kg)",
+        formula: "폐전선(상동×수율 − 400원 원가) · 고철(매각단가 − 80원 원가)",
+        badge: "IDX 126.90 (+3.5%)",
+        summary: "325SQ 피복 2.9kg=수율 84% 기준 전선 단가표, 알루미늄·신주·스텐·고철 즉시 정산",
+        quotes: [
+          { item: "폐전선 (325SQ 84% · 상동 16,500)", basis: "전선 작업원가 400원/kg 별도", price: 13860, unit: "원/kg", chg: "+3.6%", up: true },
+          { item: "신주(황동)·비철 스크랩", basis: "LME 비철 시세 연동", price: 7900, unit: "원/kg", chg: "+2.7%", up: true },
+          { item: "알루미늄 고재", basis: "LME 알루미늄 연동", price: 2450, unit: "원/kg", chg: "+1.6%", up: true },
+          { item: "일반 고철 (상차 기준)", basis: "고철 원가 80원/kg 기준", price: 380, unit: "원/kg", chg: "+1.1%", up: true }
+        ]
+      }
+    ];
+
+    const GALLERY_CATS = [
+      "전체 (90장)",
+      "공작기계 해체",
+      "모터·감속기",
+      "배전반·차단기",
+      "제어·PCB",
+      "폐전선·수율",
+      "고철·비철 계근",
+      "중고자재 야적",
+      "현장 원상복구",
+      "바이어·정산 미팅"
+    ];
+
+    function buildTicker() {
+      const items = [
+        { sym: "LME COPPER", val: "$12,230/t", chg: "+1.84%", up: true },
+        { sym: "LME ALU", val: "$3,184/t", chg: "+1.12%", up: true },
+        { sym: "LME ZINC", val: "$3,669/t", chg: "+0.95%", up: true },
+        { sym: "LME NICKEL", val: "$15,300/t", chg: "-0.42%", up: false },
+        { sym: "BOK BASE RATE", val: "3.00%", chg: "HOLD", up: true },
+        { sym: "USD/KRW", val: "₩1,334.4", chg: "+0.28%", up: true },
+        { sym: "WIRE 325SQ (84%)", val: "₩13,860/kg", chg: "COST ₩400", up: true },
+        { sym: "SCRAP IRON", val: "₩380/kg", chg: "COST ₩80", up: true },
+        { sym: "BS-MCH", val: "114.20", chg: "+1.8%", up: true },
+        { sym: "BS-ELEC", val: "118.40", chg: "+2.2%", up: true },
+        { sym: "BS-PCB", val: "109.80", chg: "+1.4%", up: true }
+      ];
+      const html = [...items, ...items].map(it => `
+        <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <strong class="text-gray-300">${it.sym}</strong>
+          <span class="text-white font-semibold">${it.val}</span>
+          <span class="${it.up ? 'text-emerald-400' : 'text-red-400'}">${it.chg}</span>
+        </span>
+      `).join("");
+      document.getElementById("liveTickerTrack").innerHTML = html;
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById("categoryGrid");
+      grid.innerHTML = CATEGORIES.map((c, idx) => `
+        <div class="p-4 rounded-2xl bg-brand-card border border-gray-800 hover:border-amber-500/50 transition flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-amber-400 mono-num">${c.catId} · ${c.code}</span>
+              <span class="text-emerald-400 mono-num text-[11px]">${c.badge}</span>
+            </div>
+            <h3 class="text-base font-extrabold text-white">${c.name}</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">${c.summary}</p>
+          </div>
+          <div class="pt-2 border-t border-gray-800/80 flex items-center justify-between text-xs">
+            <span class="text-[11px] text-gray-400 truncate pr-2">${c.formula}</span>
+            <button onclick="selectTerminalCategory(${idx}); document.getElementById('market-terminal').scrollIntoView({behavior:'smooth'});" class="text-amber-400 font-bold shrink-0 hover:underline cursor-pointer">
+              시세·계산 →
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    let activeCatIdx = 0;
+
+    function initTerminal() {
+      const tabs = document.getElementById("terminalTabs");
+      const simCat = document.getElementById("simCategory");
+      const sqSel = document.getElementById("simSqSelect");
+
+      tabs.innerHTML = CATEGORIES.map((c, i) => `
+        <button id="tabBtn-${i}" onclick="selectTerminalCategory(${i})" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${i === 0 ? 'bg-amber-500 text-gray-950 border-amber-500' : 'bg-gray-900 text-gray-300 border-gray-700 hover:border-gray-500'}">
+          ${c.code} · ${c.name.split(" ")[0]}
+        </button>
+      `).join("");
+
+      simCat.innerHTML = CATEGORIES.map((c, i) => `<option value="${i}">${c.code} — ${c.name}</option>`).join("");
+      sqSel.innerHTML = SQ_YIELD_TABLE.map((row, idx) => `<option value="${idx}" ${row.sq === "325 SQ" ? "selected" : ""}>${row.sq} (${row.wt1m}/m · ${row.yieldPct}%)</option>`).join("");
+
+      selectTerminalCategory(0);
+    }
+
+    function selectTerminalCategory(idx) {
+      activeCatIdx = idx;
+      const c = CATEGORIES[idx];
+
+      CATEGORIES.forEach((_, i) => {
+        const btn = document.getElementById(`tabBtn-${i}`);
+        if (!btn) return;
+        btn.className = i === idx
+          ? "px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-amber-500 text-gray-950 border-amber-500"
+          : "px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-gray-900 text-gray-300 border-gray-700 hover:border-gray-500";
+      });
+
+      document.getElementById("activeCategoryTitle").textContent = `${c.name} (${c.code})`;
+      document.getElementById("activeCategoryFormula").textContent = c.formula;
+      document.getElementById("activeCategoryBadge").textContent = c.badge;
+
+      document.getElementById("quoteTableBody").innerHTML = c.quotes.map(q => `
+        <tr>
+          <td class="py-2.5 pr-3 font-semibold text-white">${q.item}</td>
+          <td class="py-2.5 px-3 text-gray-400 text-xs">${q.basis}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-amber-300 mono-num">${Number(q.price).toLocaleString()} ${q.unit}</td>
+          <td class="py-2.5 pl-3 text-right mono-num text-xs ${q.up ? 'text-emerald-400' : 'text-red-400'}">${q.chg}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("simCategory").value = idx;
+      populateGradeOptions(idx);
+      updateSimulator();
+    }
+
+    function populateGradeOptions(catIdx) {
+      const c = CATEGORIES[catIdx];
+      const gradeSel = document.getElementById("simGrade");
+      gradeSel.innerHTML = c.quotes.map((q, i) => `<option value="${i}">${q.item}</option>`).join("");
+      document.getElementById("simQtyLabel").textContent = `수량 / 중량 (${c.unitLabel})`;
+    }
+
+    function updateSimulator() {
+      const catIdx = Number(document.getElementById("simCategory").value || 0);
+      const gradeIdx = Number(document.getElementById("simGrade").value || 0);
+      const qty = Math.max(0, Number(document.getElementById("simQty").value || 0));
+      const c = CATEGORIES[catIdx] || CATEGORIES[0];
+      const q = c.quotes[gradeIdx] || c.quotes[0];
+
+      const isScrapOrWire = c.code === "BS-SCRAP";
+      const cableExtra = document.getElementById("simCableExtra");
+      let unitPrice = Number(q.price || 0);
+      let workCostTotal = 0;
+
+      if (isScrapOrWire && gradeIdx === 0) {
+        cableExtra.classList.remove("hidden");
+        cableExtra.classList.add("grid");
+        const sqRow = SQ_YIELD_TABLE[Number(document.getElementById("simSqSelect").value || 11)];
+        const sangdong = Math.max(0, Number(document.getElementById("simSangdongPrice").value || 16500));
+        unitPrice = Math.round(sangdong * (sqRow.yieldPct / 100));
+        workCostTotal = Math.round(qty * WIRE_WORK_COST_PER_KG);
+
+        document.getElementById("simSqYieldInfo").textContent = `적용 수율: ${sqRow.yieldPct}% (${sqRow.sq} 1m ${sqRow.wt1m} 기준)`;
+        document.getElementById("simSqNetUnit").textContent = `피복단가: ${unitPrice.toLocaleString()}원/kg`;
+        document.getElementById("simCostNoteLabel").textContent = `전선 작업원가 (${WIRE_WORK_COST_PER_KG}원/kg × ${qty.toLocaleString()}kg)`;
+        document.getElementById("simCostNoteText").textContent = `-${workCostTotal.toLocaleString()}원`;
+      } else {
+        cableExtra.classList.add("hidden");
+        cableExtra.classList.remove("grid");
+        if (isScrapOrWire && gradeIdx === 3) {
+          workCostTotal = Math.round(qty * SCRAP_WORK_COST_PER_KG);
+          document.getElementById("simCostNoteLabel").textContent = `고철 해체·상차원가 (${SCRAP_WORK_COST_PER_KG}원/kg × ${qty.toLocaleString()}kg)`;
+          document.getElementById("simCostNoteText").textContent = `-${workCostTotal.toLocaleString()}원`;
+        } else {
+          document.getElementById("simCostNoteLabel").textContent = "별도 부대·운반 원가";
+          document.getElementById("simCostNoteText").textContent = "현장 조건별 협의";
+        }
+      }
+
+      const gross = Math.round(unitPrice * qty);
+      const net = Math.max(0, gross - workCostTotal);
+
+      document.getElementById("simUnitPriceText").textContent = `${unitPrice.toLocaleString()}원`;
+      document.getElementById("simTotalResult").textContent = `${net.toLocaleString()}원`;
+    }
+
+    function sendSimulatorToEstimate() {
+      const cat = CATEGORIES[Number(document.getElementById("simCategory").value || 0)];
+      const gradeText = document.getElementById("simGrade").selectedOptions[0]?.text || "";
+      const qty = document.getElementById("simQty").value;
+      const total = document.getElementById("simTotalResult").textContent;
+      document.getElementById("estDetail").value = `[시뮬레이터 연동] ${cat.name} / ${gradeText} / 수량 ${qty} / 예상 ${total}`;
+      document.getElementById("ai-estimate").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function calcDemolition() {
+      const area = Math.max(0, Number(document.getElementById("demoArea").value || 0));
+      const unitCost = Math.max(0, Number(document.getElementById("demoUnitCost").value || 0));
+      const extra = Math.max(0, Number(document.getElementById("demoExtraCost").value || 0));
+      const mach = Math.max(0, Number(document.getElementById("demoMachineryOffset").value || 0));
+      const scrapKg = Math.max(0, Number(document.getElementById("demoScrapKg").value || 0));
+      const scrapPrice = Math.max(0, Number(document.getElementById("demoScrapPrice").value || 0));
+      const cableKg = Math.max(0, Number(document.getElementById("demoCableKg").value || 0));
+      const cablePrice = Math.max(0, Number(document.getElementById("demoCablePrice").value || 0));
+
+      const baseCost = Math.round(area * unitCost);
+      const scrapNet = Math.round(scrapKg * Math.max(0, scrapPrice - SCRAP_WORK_COST_PER_KG));
+      const cableNet = Math.round(cableKg * Math.max(0, cablePrice - WIRE_WORK_COST_PER_KG));
+      const finalNet = baseCost + extra - scrapNet - cableNet - mach;
+
+      document.getElementById("outDemoBase").textContent = `+${baseCost.toLocaleString()}원`;
+      document.getElementById("outDemoExtra").textContent = `+${extra.toLocaleString()}원`;
+      document.getElementById("outDemoScrap").textContent = `-${scrapNet.toLocaleString()}원`;
+      document.getElementById("outDemoCable").textContent = `-${cableNet.toLocaleString()}원`;
+      document.getElementById("outDemoMach").textContent = `-${mach.toLocaleString()}원`;
+
+      const labelEl = document.getElementById("demoFinalLabel");
+      const subEl = document.getElementById("demoFinalSub");
+      const amtEl = document.getElementById("demoFinalAmount");
+
+      if (finalNet >= 0) {
+        labelEl.textContent = "최종 순철거금 (발주처 청구 예상)";
+        labelEl.className = "text-xs font-bold text-amber-300";
+        subEl.textContent = "회수 스크랩·기계 상계가 반영된 발주처 실부담 예상액";
+        amtEl.textContent = `${finalNet.toLocaleString()}원`;
+        amtEl.className = "text-2xl font-black text-white mono-num";
+      } else {
+        labelEl.textContent = "발주처 역정산 지급 예상 (회수 가치가 철거비 초과)";
+        labelEl.className = "text-xs font-bold text-emerald-400";
+        subEl.textContent = "설비·전선·고철 회수 가치가 높아 발주처에 지급 가능한 금액";
+        amtEl.textContent = `+${Math.abs(finalNet).toLocaleString()}원 지급`;
+        amtEl.className = "text-2xl font-black text-emerald-400 mono-num";
+      }
+    }
+
+    let activeGalleryFilter = 0;
+    const ALL_90_PHOTOS = (() => {
+      const list = [];
+      for (let c = 1; c < GALLERY_CATS.length; c++) {
+        const catName = GALLERY_CATS[c];
+        for (let n = 1; n <= 10; n++) {
+          const seed = `bricstones-${c}-${n}`;
+          list.push({
+            catIndex: c,
+            catName,
+            title: `${catName} 현장 #${String(n).padStart(2, "0")}`,
+            src: `https://picsum.photos/seed/${encodeURIComponent(seed)}/640/420`,
+            fallback: `https://placehold.co/640x420/111827/f59e0b?text=${encodeURIComponent(catName + " #" + n)}`
+          });
+        }
+      }
+      return list;
+    })();
+
+    function initGallery() {
+      const filterWrap = document.getElementById("galleryCategoryFilter");
+      filterWrap.innerHTML = GALLERY_CATS.map((name, i) => `
+        <button id="galFilter-${i}" onclick="setGalleryFilter(${i})" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${i === 0 ? 'bg-amber-500 text-gray-950 border-amber-500' : 'bg-gray-900 text-gray-300 border-gray-700 hover:border-gray-500'}">
+          ${name}
+        </button>
+      `).join("");
+      setGalleryFilter(0);
+    }
+
+    function setGalleryFilter(idx) {
+      activeGalleryFilter = idx;
+      GALLERY_CATS.forEach((_, i) => {
+        const el = document.getElementById(`galFilter-${i}`);
+        if (!el) return;
+        el.className = i === idx
+          ? "px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-amber-500 text-gray-950 border-amber-500"
+          : "px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-gray-900 text-gray-300 border-gray-700 hover:border-gray-500";
+      });
+
+      const items = idx === 0 ? ALL_90_PHOTOS : ALL_90_PHOTOS.filter(p => p.catIndex === idx);
+      document.getElementById("galleryGrid").innerHTML = items.map(p => `
+        <figure onclick="openLightbox('${p.src.replace(/'/g, "\\'")}', '${p.title.replace(/'/g, "\\'")}')" class="group relative rounded-xl overflow-hidden bg-gray-900 border border-gray-800 hover:border-amber-500/60 cursor-pointer aspect-[3/2]">
+          <img src="${p.src}" alt="${p.title}" loading="lazy" onerror="this.onerror=null;this.src='${p.fallback}';" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-2 text-[11px] text-white font-semibold truncate">
+            ${p.title}
+          </figcaption>
+        </figure>
+      `).join("");
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption;
+      const modal = document.getElementById("lightboxModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById("lightboxModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handleEstimateSubmit(e) {
+      e.preventDefault();
+      const reqType = document.querySelector('input[name="reqType"]:checked')?.value || "가견적 신청";
+      const name = document.getElementById("estName").value.trim();
+      const phone = document.getElementById("estPhone").value.trim();
+      const email = document.getElementById("estEmail").value.trim() || "미입력";
+      const loc = document.getElementById("estLocation").value.trim() || "현장 확인 예정";
+      const detail = document.getElementById("estDetail").value.trim();
+      const nowStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+      document.getElementById("feedbackPlaceholder").classList.add("hidden");
+      document.getElementById("feedbackResult").classList.remove("hidden");
+
+      document.getElementById("fbTime").textContent = nowStr;
+      document.getElementById("fbKakaoBody").textContent =
+        `[BRICSTONES 30초 AI 가견적 접수]\n` +
+        `• 신청자: ${name} (${phone})\n` +
+        `• 구분: ${reqType} / 현장: ${loc}\n` +
+        `• 내용: ${detail.slice(0, 90)}${detail.length > 90 ? "..." : ""}\n` +
+        `• 직통 상담: 010-5443-5857`;
+
+      document.getElementById("fbEmailTo").textContent = `수신: ${email} · CC: estimate@bricstones.com`;
+      document.getElementById("fbEmailSummary").textContent =
+        `${reqType} 건의 1차 가치평가 기준표 및 철거 상계(전선 400원/kg·고철 80원/kg) 안내 리포트가 생성되었습니다.`;
+
+      document.getElementById("fbSmsTo").textContent = `발송 대상: ${phone}`;
+      document.getElementById("fbSmsBody").textContent =
+        `[브릭스톤] ${name}님 가견적 접수 완료. 카톡·이메일 확인 및 현장 정밀 가치평가 연결은 010-5443-5857로 안내됩니다.`;
+    }
+
+    function openOwnerModal() {
+      const m = document.getElementById("ownerModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      document.getElementById("ownerPinError").classList.add("hidden");
+      if (document.getElementById("ownerUnlockedBody").classList.contains("hidden")) {
+        setTimeout(() => document.getElementById("ownerPinInput").focus(), 50);
+      }
+    }
+
+    function closeOwnerModal() {
+      const m = document.getElementById("ownerModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function verifyOwnerPin() {
+      const val = document.getElementById("ownerPinInput").value.trim();
+      if (val === OWNER_PIN) {
+        document.getElementById("ownerPinGate").classList.add("hidden");
+        document.getElementById("ownerUnlockedBody").classList.remove("hidden");
+        document.getElementById("ownerPinError").classList.add("hidden");
+        renderOwnerSqTable();
+        const saved = localStorage.getItem("bs_owner_cat_memo_1148") || "";
+        document.getElementById("ownerCategoryMemo").value = saved;
+      } else {
+        document.getElementById("ownerPinError").classList.remove("hidden");
+        document.getElementById("ownerPinInput").value = "";
+      }
+    }
+
+    function lockOwnerPanel() {
+      document.getElementById("ownerPinInput").value = "";
+      document.getElementById("ownerUnlockedBody").classList.add("hidden");
+      document.getElementById("ownerPinGate").classList.remove("hidden");
+    }
+
+    function saveOwnerMemo() {
+      const val = document.getElementById("ownerCategoryMemo").value;
+      localStorage.setItem("bs_owner_cat_memo_1148", val);
+      document.getElementById("ownerMemoSavedMsg").textContent = "저장됨";
+      setTimeout(() => { document.getElementById("ownerMemoSavedMsg").textContent = ""; }, 1200);
+    }
+
+    function renderOwnerSqTable() {
+      const sangdong = 16500;
+      document.getElementById("ownerSqTableBody").innerHTML = SQ_YIELD_TABLE.map(r => {
+        const unit = Math.round(sangdong * (r.yieldPct / 100));
+        const netAfter400 = unit - WIRE_WORK_COST_PER_KG;
+        const hi = r.sq === "325 SQ" ? "bg-amber-500/10 text-amber-200 font-bold" : "text-gray-300";
+        return `
+          <tr class="${hi}">
+            <td class="py-1.5 px-2">${r.sq}</td>
+            <td class="py-1.5 px-2">${r.wt1m}</td>
+            <td class="py-1.5 px-2">${r.yieldPct}%</td>
+            <td class="py-1.5 px-2 text-right">${unit.toLocaleString()}원/kg</td>
+            <td class="py-1.5 px-2 text-right text-emerald-400">${netAfter400.toLocaleString()}원/kg</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    buildTicker();
+    renderCategories();
+    initTerminal();
+    calcDemolition();
+    initGallery();
+  </script>
+</body>
+</html>
