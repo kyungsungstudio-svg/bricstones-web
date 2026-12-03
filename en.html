@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Used Machinery from Korea — Buyer Registration | BRICSTONES</title>
+<meta name="description" content="BRICSTONES sources used industrial machinery from Korean factory line clearances. Register your buying needs.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+body{background:var(--paper);color:var(--dark)}
+.top{background:var(--bg);color:var(--ink)}.top .wrap{height:64px;display:flex;align-items:center}
+main{max-width:720px;margin:0 auto;padding:56px var(--pad) 96px}
+h1{font-weight:300;font-size:clamp(30px,5vw,44px);line-height:1.25;letter-spacing:-.02em;margin:14px 0 18px}
+.lead{color:#55524c;line-height:1.8;margin:0 0 12px}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:32px 0 40px}
+.pts div{background:#fff;padding:18px}.pts b{display:block;font-weight:500;margin-bottom:6px}.pts span{font-size:14px;color:#6b665e}
+form .f input,form .f textarea{width:100%}
+.ok{padding:28px;background:#fff;border:1px solid var(--rule)}
+@media(max-width:640px){.pts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="logo" href="/" style="color:inherit">BRICSTONES</a></div></div>
+<main>
+  <p class="eyebrow" style="color:#8a847a">For overseas buyers</p>
+  <h1>Used industrial machinery,<br>sourced from Korean factories.</h1>
+  <p class="lead">BRICSTONES buys machinery directly from Korean manufacturers when they clear old production lines or close plants. Tell us what you buy — we will send you matching equipment with photos, nameplate and condition details before anyone else.</p>
+  <div class="pts">
+    <div><b>Direct from factories</b><span>Machines come straight from line clearances in Korean industrial parks.</span></div>
+    <div><b>Nameplate &amp; photos</b><span>Every offer includes nameplate photo, year, capacity and condition.</span></div>
+    <div><b>Export support</b><span>Dismantling, loading and container shipping from Korean ports.</span></div>
+  </div>
+  <p class="lead" style="font-size:14px">We handle: CNC lathes &amp; machining centers, presses, injection &amp; extrusion machines, semiconductor equipment, refrigeration &amp; compressors, food processing lines, chemical equipment, tanks, power cable &amp; scrap.</p>
+  <form id="pf" novalidate>
+    <label class="f">Company *<input name="company" required autocomplete="organization"></label>
+    <label class="f">Contact person<input name="contact" autocomplete="name"></label>
+    <label class="f">Country *<input name="country" required autocomplete="country-name" placeholder="e.g. Vietnam"></label>
+    <label class="f">City / region<input name="region" placeholder="e.g. Ho Chi Minh City"></label>
+    <label class="f">Phone / WhatsApp<input name="phone" type="tel" placeholder="+84 ..."></label>
+    <label class="f">Email *<input name="email" type="email" required autocomplete="email"></label>
+    <label class="f">Website<input name="website_url" type="url" placeholder="https://"></label>
+    <label class="f">Equipment you buy *<textarea name="items" rows="3" required placeholder="e.g. CNC lathes, vertical machining centers, 200-500t presses, injection molding machines"></textarea></label>
+    <label class="f">Terms<textarea name="terms" rows="2" placeholder="e.g. FOB Busan, T/T, year 2012+, monthly volume"></textarea></label>
+    <input name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+    <label class="agree" style="margin-top:18px"><input type="checkbox" name="agree"><span>I agree that BRICSTONES stores my company and contact details to send equipment offers. Details are never shared with other companies, and can be deleted on request. (required)</span></label>
+    <button class="btn dark fill" type="submit" style="width:100%;margin-top:22px">Register as a buyer</button>
+    <p id="perr" class="err" style="color:var(--down);min-height:1.5em"></p>
+  </form>
+  <div id="pok" class="ok" hidden><b style="font-size:20px;font-weight:500">Thank you — your registration is received.</b><p class="lead" style="margin-top:10px">We will email you when matching equipment becomes available.</p></div>
+  <p class="lead" style="font-size:13px;margin-top:40px">BRICSTONES · Gyeonggi, South Korea · <a class="link" href="mailto:estimate@bricstones.com">estimate@bricstones.com</a></p>
+</main>
+<script>
+document.getElementById("pf").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, err = document.getElementById("perr"), btn = f.querySelector("[type=submit]");
+  const d = Object.fromEntries(new FormData(f)); d.agree = f.agree.checked; d.lang = "en";
+  if (!d.company.trim() || !d.items.trim() || !d.country.trim() || !d.email.trim()) { err.textContent = "Please fill in company, country, email and the equipment you buy."; return; }
+  if (!d.agree) { err.textContent = "Please tick the agreement box."; return; }
+  err.textContent = ""; btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    const r = await fetch("/api/partner", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || "Please try again in a moment.");
+    f.hidden = true; document.getElementById("pok").hidden = false; window.scrollTo(0, 0);
+  } catch (x) { err.textContent = x.message; btn.disabled = false; btn.textContent = "Register as a buyer"; }
+});
+</script>
+</body>
+</html>

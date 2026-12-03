@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시세·평가 기준 | 브릭스톤 BRICSTONES</title>
+<meta name="description" content="오늘의 국제 금속 시세, 품목별 평가 기준, 정산 구조와 진행 조회.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+.pg{padding-top:130px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:36px}
+.board>div{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.board .k{font-size:13px;color:var(--muted)}
+.board .v{font-family:var(--disp);font-weight:300;font-size:clamp(24px,2.6vw,34px);margin-top:8px;font-variant-numeric:tabular-nums}
+.board .c{font-size:13px;margin-top:4px;font-family:var(--disp)}
+.up{color:#55c08a}.down{color:#e06b5b}.light .up{color:var(--up)}.light .down{color:var(--down)}
+.cat{border-top:1px solid var(--line)}
+.cat button{width:100%;display:flex;align-items:baseline;gap:24px;padding:20px 0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;text-align:left}
+.cat .n{font-family:var(--disp);font-size:13px;color:var(--muted);width:28px;flex:0 0 28px}
+.cat .t{font-size:clamp(24px,3.2vw,40px);font-weight:200;flex:1}
+.cat .s{font-size:13px;color:var(--muted)}
+.cat button[aria-expanded="true"] .t{font-weight:400}
+.cat .panel{padding:4px 0 28px 52px;border-bottom:1px solid var(--line)}
+table.q{width:100%;border-collapse:collapse;font-size:15px}
+table.q th{font-weight:400;font-size:12px;color:var(--muted);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+table.q td{padding:12px 8px;border-bottom:1px solid var(--line)}
+table.q .r{text-align:right;font-family:var(--disp);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--rule);margin:36px 0 32px}
+.tabs button{border:0;background:none;padding:12px 0;font-size:17px;color:var(--gray);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--dark);border-color:var(--dark);font-weight:500}
+.calc{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.sum{background:#fff;border:1px solid var(--rule);padding:28px}
+.sum .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px}
+.sum .tot b{font-family:var(--disp);font-weight:300;font-size:34px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.proof>div{border:1px solid var(--line);padding:24px}
+.ba{position:relative;aspect-ratio:16/8;overflow:hidden;margin-top:48px;user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px)}
+.ba .tag{position:absolute;top:16px;padding:6px 12px;background:rgba(0,0,0,.6);font-size:13px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.steps{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}
+.steps span{flex:1;min-width:90px;text-align:center;padding:10px 4px;border:1px solid var(--rule);font-size:14px;color:var(--gray)}
+.steps span.on{background:var(--dark);color:var(--paper);border-color:var(--dark)}
+details{border-bottom:1px solid var(--rule);padding:18px 0}
+summary{cursor:pointer;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-family:var(--disp);font-weight:200;font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:var(--gray)}
+.basis{margin:10px 0 0;padding-left:18px;line-height:1.9}
+.exq{width:100%;max-width:560px;border-collapse:collapse}.exq td{padding:8px 0;border-bottom:1px solid var(--line)}.exq td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:16px}
+@media (max-width:860px){@media (max-width:860px){.board{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}.proof{grid-template-columns:1fr}.cat .panel{padding-left:0}.cat .s{display:none}.ba{aspect-ratio:4/3}}
+@media print{body *{visibility:hidden}#printQuote,#printQuote *{visibility:visible}#printQuote{position:absolute;inset:0;padding:32px;background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="top" data-solid="1"><div class="wrap">
+  <a class="logo" href="/">BRICSTONES</a>
+  <nav class="nav" aria-label="주 메뉴"><a href="#prices">시세</a><a href="#categories">카테고리</a><a href="#cases">정산·현장</a><a href="#track">진행 조회</a></nav>
+  <button class="btn" type="button" data-open-quote>30초 견적 →</button>
+</div></header>
+
+<main>
+<section class="pg" id="prices">
+  <div class="wrap" style="padding-bottom:72px">
+    <div class="band" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+      <div><p class="eyebrow">Market board</p><h1 class="h2" style="margin-top:12px">오늘의 시세</h1></div>
+      <p class="note" style="color:var(--muted);margin:0" id="asof">불러오는 중…</p>
+    </div>
+    <div class="board" id="board"></div>
+    <p class="note" style="color:var(--muted);margin-top:12px">참고용 기준치입니다. 실제 매입가는 현장 확인 후 확정됩니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="categories" style="padding-top:24px">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px">
+      <h2 class="h2">품목별로 나눠 매입합니다</h2>
+      <p class="lead" style="margin:0;max-width:440px">통매각 대신 품목별로 나눠 평가합니다. 항목을 누르면 대표 품목과 예시 매입가가 열립니다.</p>
+    </div>
+    <div class="cat" id="cat"></div>
+  </div>
+</section>
+
+<section class="sec" id="cases">
+  <div class="wrap">
+    <p class="eyebrow">Transparent settlement</p>
+    <h2 class="h2" style="margin-top:12px">정산은 서류로 남깁니다</h2>
+    <div class="proof">
+      <div><b style="font-weight:500">계근표</b><p class="lead" style="margin:8px 0 0">고철·전선은 공인 계근대에서 무게를 달고, 계근표 사진을 카톡으로 바로 보내드립니다.</p></div>
+      <div><b style="font-weight:500">폐기물 전자인계서</b><p class="lead" style="margin:8px 0 0">폐기물은 올바로 시스템으로 인계해, 처리 경로를 발주처가 직접 확인할 수 있습니다.</p></div>
+      <div><b style="font-weight:500">세금계산서</b><p class="lead" style="margin:8px 0 0">철거비와 매입액을 항목별로 나눠 세금계산서를 발행합니다.</p></div>
+    </div>
+    <div class="ba" id="ba">
+      <img src="/img/factory-line.jpg" alt="라인 정리 전 공장 (샘플)">
+      <img class="after" src="/img/warehouse-empty.jpg" alt="라인 정리 후 비운 공장 (샘플)">
+      <div class="bar"></div>
+      <span class="tag" style="left:16px">정리 전 · 샘플</span><span class="tag" style="right:16px">정리 후 · 샘플</span>
+      <input type="range" min="0" max="100" value="50" aria-label="전·후 비교 슬라이더">
+    </div>
+    <p class="note" style="color:var(--muted);margin-top:10px">좌우로 밀어서 라인 정리 전·후를 비교하세요. 실제 현장 사진으로 교체 예정입니다.</p>
+  </div>
+</section>
+
+<section class="sec light" id="track">
+  <div class="wrap calc">
+    <div>
+      <p class="eyebrow">Tracking</p>
+      <h2 class="h2" style="margin-top:12px">진행 조회</h2>
+      <p class="lead" style="margin-top:14px">견적 접수 때 받은 접수번호와 휴대폰 번호를 넣으면 지금 어느 단계인지 보여드립니다.</p>
+      <form id="trackForm" class="grid2" style="margin-top:8px">
+        <label class="f">접수번호<input name="no" required placeholder="BS-261127-0001" autocomplete="off"></label>
+        <label class="f">휴대폰 번호<input name="phone" type="tel" required inputmode="numeric" placeholder="010-0000-0000"></label>
+        <button class="btn dark fill" type="submit" style="grid-column:1/-1;margin-top:18px">조회하기</button>
+      </form>
+      <div id="trackOut" aria-live="polite"></div>
+    </div>
+    <div>
+      <p class="eyebrow">FAQ</p>
+      <details open><summary>라인 하나만 정리해도 되나요?</summary><p>됩니다. 정리할 라인의 기계를 먼저 매각하고, 그 구역만 부분 철거·반출합니다. 가동 중인 라인과 작업 동선·일정을 분리해 진행합니다.</p></details>
+      <details><summary>어떤 기계까지 매입하나요?</summary><p>CNC·프레스·사출기 같은 생산기계, 모터·감속기, 배전반·변압기, 제어반·PCB, 배관·철골 자재까지 품목별로 나눠 평가합니다. 오래된 변압기는 절연유 검사 후 처리 방법을 정합니다.</p></details>
+      <details><summary>정리 비용이 0원이 될 수도 있나요?</summary><p>다시 쓸 수 있는 기계가 많으면 작업비를 넘어 차액을 지급하기도 합니다. 고철 위주 현장은 작업비가 더 큰 경우가 많아, 가견적 단계에서 솔직하게 말씀드립니다.</p></details>
+      <details><summary>견적은 언제 받을 수 있나요?</summary><p>가견적은 접수 후 바로, 정식 견적은 현장 방문 후 드립니다.</p></details>
+      <details><summary>폐기물 처리는 어떻게 증빙하나요?</summary><p>올바로 시스템 전자인계서와 처리업체 확인서를 드립니다.</p></details>
+      <details><summary>예시 매입가대로 받을 수 있나요?</summary><p>예시 매입가는 대략적인 기준입니다. 같은 기계라도 연식·상태·수량과 반출 조건에 따라 값이 달라집니다. 사진을 보내주시면 가견적을, 현장 확인 후에는 확정 금액을 드립니다. 정산은 계근표, 전자인계서, 항목별 세금계산서로 증빙합니다.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="printQuote" hidden></div>
+<footer class="foot"><div class="wrap"></div></footer>
+
+<script src="/js/config.js"></script>
+<script src="/js/data.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/market.js"></script>
+</body>
+</html>

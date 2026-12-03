@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>매입 협력업체 등록 | BRICSTONES</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+body{background:var(--paper);color:var(--dark)}
+.top{background:var(--bg);color:var(--ink)}.top .wrap{height:64px;display:flex;align-items:center}
+main{max-width:720px;margin:0 auto;padding:56px var(--pad) 96px}
+h1{font-weight:300;font-size:clamp(30px,5vw,44px);line-height:1.25;letter-spacing:-.02em;margin:14px 0 18px}
+.lead{color:#55524c;line-height:1.8;margin:0 0 12px}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:32px 0 40px}
+.pts div{background:#fff;padding:18px}.pts b{display:block;font-weight:500;margin-bottom:6px}.pts span{font-size:14px;color:#6b665e}
+form .f input,form .f textarea{width:100%}
+.ok{padding:28px;background:#fff;border:1px solid var(--rule)}
+@media(max-width:640px){.pts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span class="logo">BRICSTONES</span></div></div>
+<main>
+  <p class="eyebrow" style="color:#8a847a">Buyer partner</p>
+  <h1>중고기계 매입 협력업체 등록</h1>
+  <p class="lead">브릭스톤은 공장 라인 정리 현장에서 나오는 중고기계를 직접 확보합니다. 매입하시는 품목과 지역을 남겨 주시면, 맞는 설비가 나올 때 먼저 연락드립니다.</p>
+  <div class="pts">
+    <div><b>등록비 없음</b><span>등록·유지 비용이 없습니다.</span></div>
+    <div><b>맞는 품목만</b><span>등록한 품목·지역에 맞는 건만 보내드립니다.</span></div>
+    <div><b>비공개</b><span>등록 정보는 다른 업체나 고객에게 공개되지 않습니다.</span></div>
+  </div>
+  <form id="pf" novalidate>
+    <label class="f">업체명 *<input name="company" required autocomplete="organization"></label>
+    <label class="f">담당자<input name="contact" autocomplete="name"></label>
+    <label class="f">연락처 *<input name="phone" type="tel" inputmode="numeric" required placeholder="010-0000-0000"></label>
+    <label class="f">이메일<input name="email" type="email" placeholder="선택"></label>
+    <label class="f">매입 지역<input name="region" placeholder="예: 경기 남부 / 전국"></label>
+    <label class="f">매입 품목 *<textarea name="items" rows="3" required placeholder="예: CNC 선반, 머시닝센터, 프레스, 사출기, 컴프레서"></textarea></label>
+    <label class="f">매입 조건<textarea name="terms" rows="2" placeholder="예: 자체 반출 가능, 현금 결제, 2015년 이후 기종"></textarea></label>
+    <input name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+    <label class="agree" style="margin-top:18px"><input type="checkbox" name="agree"><span>설비 공급 안내를 위해 업체명·연락처·매입 품목을 수집·보관하는 데 동의합니다. 요청하시면 언제든 삭제합니다. (필수)</span></label>
+    <button class="btn dark fill" type="submit" style="width:100%;margin-top:22px">등록 신청</button>
+    <p id="perr" class="err" style="color:var(--down);min-height:1.5em"></p>
+  </form>
+  <div id="pok" class="ok" hidden><b style="font-size:20px;font-weight:500">등록 신청이 접수되었습니다.</b><p class="lead" style="margin-top:10px">확인 후 맞는 설비가 나오면 연락드리겠습니다.</p></div>
+</main>
+<script>
+document.getElementById("pf").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, err = document.getElementById("perr"), btn = f.querySelector("[type=submit]");
+  const d = Object.fromEntries(new FormData(f)); d.agree = f.agree.checked;
+  if (!d.company.trim() || !d.items.trim() || !d.phone.trim()) { err.textContent = "업체명, 연락처, 매입 품목을 적어 주세요."; return; }
+  if (!d.agree) { err.textContent = "정보 수집에 동의해 주세요."; return; }
+  err.textContent = ""; btn.disabled = true; btn.textContent = "보내는 중…";
+  try {
+    const r = await fetch("/api/partner", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || "잠시 후 다시 시도해 주세요.");
+    f.hidden = true; document.getElementById("pok").hidden = false; window.scrollTo(0, 0);
+  } catch (x) { err.textContent = x.message; btn.disabled = false; btn.textContent = "등록 신청"; }
+});
+</script>
+</body>
+</html>

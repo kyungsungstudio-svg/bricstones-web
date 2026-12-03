@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>관리 | BRICSTONES</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+body{background:var(--paper);color:var(--dark);font-size:15px}
+.bar{background:var(--bg);color:var(--ink)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.at{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin:24px 0;overflow-x:auto}
+.at button{border:0;background:none;padding:12px 16px;font-size:16px;cursor:pointer;color:var(--gray);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.at button[aria-selected="true"]{color:var(--dark);border-color:var(--dark);font-weight:500}
+.card{background:#fff;border:1px solid var(--rule);padding:18px;margin-bottom:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.st{display:flex;gap:4px;flex-wrap:wrap}
+.st button{border:1px solid var(--rule);background:#fff;padding:6px 10px;font-size:13px;cursor:pointer}
+.st button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.ph-row{display:flex;gap:6px;margin-top:10px}.ph-row img{width:84px;height:84px;object-fit:cover}
+table.t{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+table.t th,table.t td{border:1px solid var(--rule);padding:8px;text-align:left}
+table.t input,table.t select{width:100%;border:0;padding:4px;font-size:14px;background:transparent}
+.small{font-size:12px;color:var(--gray)}
+.err{color:var(--down)}
+.filter{display:flex;gap:6px;flex-wrap:wrap}
+.filter button{border:1px solid var(--rule);background:#fff;padding:8px 12px;cursor:pointer;font-size:14px}
+.filter button.on{background:var(--dark);color:#fff}
+.tag{display:inline-block;padding:2px 7px;font-size:12px;border:1px solid var(--rule);margin-right:4px}
+.tag.hot{background:#c9572b;color:#fff;border-color:#c9572b}
+.offer{margin-top:12px;padding:14px;background:var(--paper);border:1px solid var(--rule)}
+.offer .bl{max-height:260px;overflow:auto;background:#fff;border:1px solid var(--rule);margin:8px 0}
+.offer .bl label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid var(--rule);font-size:14px;cursor:pointer}
+.offer textarea{width:100%;font-size:14px;padding:10px;border:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span class="logo">BRICSTONES</span><span style="margin-left:14px;font-size:13px;opacity:.7">관리</span><button class="btn" id="out" type="button" hidden style="min-height:40px">로그아웃</button></div></div>
+<main class="wrap" style="padding-bottom:80px">
+  <section id="login" hidden style="max-width:380px;margin:80px auto">
+    <h1 style="font-weight:300;font-size:28px">대표님 전용</h1>
+    <form id="lf"><label class="f">비밀번호<input type="password" name="pw" autocomplete="current-password" required></label>
+    <button class="btn dark fill" style="width:100%;margin-top:16px">들어가기</button><p id="lerr" class="err"></p></form>
+  </section>
+  <section id="app" hidden>
+    <p id="dbWarn" class="card err" hidden>저장소(Supabase)가 아직 연결되지 않아 목록을 불러올 수 없습니다. 연결 후 다시 열어 주세요.</p>
+    <div class="at" role="tablist">
+      <button role="tab" data-t="inq" aria-selected="true">견적 접수함</button>
+      <button role="tab" data-t="buy" aria-selected="false">매입처</button>
+      <button role="tab" data-t="prc" aria-selected="false">시세 입력</button>
+      <button role="tab" data-t="rec" aria-selected="false">현장 기록</button>
+      <button role="tab" data-t="note" aria-selected="false">현장노트(비밀)</button>
+      <button role="tab" data-t="st" aria-selected="false">방문 통계</button>
+      <button role="tab" data-t="cb" aria-selected="false">단가표(비밀)</button>
+    </div>
+    <div data-p="cb" hidden>
+      <p class="card small" style="margin-top:0">대표님만 보는 기준 단가·수율·작업원가입니다. 홈페이지에서는 뺐고, 서버에서만 불러옵니다. 값을 바꾸려면 말씀해 주세요.</p>
+      <div id="cbBody"></div>
+    </div>
+    <div data-p="st" hidden>
+      <div class="row" style="margin-bottom:14px"><div class="filter" id="stDays"><button type="button" data-d="1">오늘</button><button type="button" data-d="3">3일</button><button type="button" data-d="7" class="on">7일</button><button type="button" data-d="30">30일</button></div><span class="small">자체 통계입니다. 성별·나이는 아래 구글·네이버 애널리틱스 버튼에서 보세요.</span></div>
+      <div id="stBody"></div>
+    </div>
+    <div data-p="inq">
+      <div class="row" style="margin-bottom:14px"><div class="filter" id="flt"></div><a class="link" href="/api/admin?a=export&type=inquiries">엑셀(CSV) 받기</a></div>
+      <div id="inqList"></div>
+    </div>
+    <div data-p="buy" hidden>
+      <p class="card small" style="margin-top:0">전국 중고기계 매입업체 명부입니다. 이 화면은 대표님만 볼 수 있고, 홈페이지·견적 고객에게는 보이지 않습니다.<br>
+      업체 자가 등록 링크 (업체에만 따로 보내세요): <b class="num" id="pLink"></b> <button type="button" id="pCopy" class="link" style="border:0;background:none;cursor:pointer">복사</button><br>해외 업체용 영문 등록 페이지: <b class="num" id="pLinkEn"></b> (홈페이지 맨 아래 English 링크로도 들어옵니다)</p>
+      <div class="row" style="margin-bottom:12px">
+        <input id="bq" placeholder="업체명·지역·품목 검색" style="flex:1;min-width:200px;padding:10px;border:1px solid var(--rule);font-size:15px">
+        <div class="filter" id="bflt"><button type="button" data-bs="" class="on">전체</button><button type="button" data-bs="승인">승인</button><button type="button" data-bs="대기">등록 대기</button><button type="button" data-bs="중지">중지</button></div>
+        <div class="filter" id="bkflt"><button type="button" data-bk="" class="on">국내+해외</button><button type="button" data-bk="국내">국내</button><button type="button" data-bk="해외">해외</button><button type="button" data-bk="판매채널">판매 채널</button></div>
+        <button class="btn dark fill" type="button" id="bNew" style="min-height:42px">+ 매입처 추가</button>
+        <button type="button" class="link" id="bImpBtn" style="border:0;border-bottom:1px solid;background:none;cursor:pointer;font-size:15px">CSV 가져오기</button>
+        <a class="link" href="/api/admin?a=export&type=buyers">엑셀(CSV)</a>
+      </div>
+      <div id="bImp" class="card" hidden>
+        <p class="small" style="margin-top:0">엑셀에서 저장한 CSV 파일을 고르거나 내용을 붙여넣으세요. 첫 줄 제목: 업체명, 국가, 지역, 구분, 연락처, 이메일, 웹사이트, 매입 품목, 조건, 출처(또는 메모). 같은 업체명은 건너뜁니다.</p>
+        <input type="file" id="bImpFile" accept=".csv,text/csv">
+        <textarea id="bImpText" rows="5" style="width:100%;margin-top:8px;padding:8px;border:1px solid var(--rule);font-size:13px" placeholder="업체명,국가,지역,구분,연락처,이메일,웹사이트,매입 품목,조건,출처"></textarea>
+        <div class="row" style="margin-top:8px"><span class="small" id="bImpMsg"></span><button type="button" class="btn dark fill" id="bImpGo" style="min-height:40px">가져오기</button></div>
+      </div>
+      <form id="bF" class="card" hidden style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 12px">
+        <input type="hidden" name="id">
+        <label class="f">업체명 *<input name="company" required></label>
+        <label class="f">담당자<input name="contact"></label>
+        <label class="f">연락처<input name="phone" inputmode="tel"></label>
+        <label class="f">이메일<input name="email" type="email"></label>
+        <label class="f">국가<input name="country" placeholder="한국 / 베트남 / 미국"></label>
+        <label class="f">지역<input name="region" placeholder="경기 화성 / 전국"></label>
+        <label class="f">구분<select name="kind"><option>매입업체</option><option>판매채널</option></select></label>
+        <label class="f">문구 언어<select name="lang"><option value="ko">한국어</option><option value="en">English</option></select></label>
+        <label class="f" style="grid-column:1/-1">웹사이트<input name="website" placeholder="https://"></label>
+        <label class="f">등급<select name="grade"><option>A</option><option selected>B</option><option>C</option></select></label>
+        <label class="f">상태<select name="status"><option>승인</option><option>대기</option><option>중지</option></select></label>
+        <label class="f" style="grid-column:1/-1">매입 품목 (쉼표로 구분)<input name="items" placeholder="CNC 선반, 머시닝센터, 프레스, 사출기"></label>
+        <label class="f" style="grid-column:1/-1">조건 (반출·결제·지역)<input name="terms" placeholder="자체 반출, 현금 결제, 수도권 우선"></label>
+        <label class="f" style="grid-column:1/-1">메모 (거래 이력·단가 성향)<textarea name="memo" rows="2"></textarea></label>
+        <div style="grid-column:1/-1;display:flex;gap:10px;margin-top:14px"><button class="btn dark fill">저장</button><button class="btn dark" type="button" id="bCancel">닫기</button><span id="bMsg" class="small"></span></div>
+      </form>
+      <p id="bSum" class="small"></p>
+      <div id="bList"></div>
+    </div>
+    <div data-p="prc" hidden>
+      <p class="small">여기서 고친 값이 시세 페이지에 반영됩니다. (환율·기준금리는 한국은행 연결 시 자동)<br><b>대표 비밀 시세</b>: 항목 키를 <code>wire_</code>, <code>scrap_</code>, <code>p_</code>로 시작하면 홈페이지에는 안 보이고 여기서만 보입니다. (폐전선 325SQ·일반 고철)</p>
+      <div style="overflow-x:auto"><table class="t" id="prcT"><thead><tr><th>항목</th><th>값</th><th>단위</th><th>변동 표시</th><th>방향</th></tr></thead><tbody></tbody></table></div>
+      <button class="btn dark fill" id="prcSave" type="button" style="margin-top:14px">저장</button> <span id="prcMsg" class="small"></span>
+    </div>
+    <div data-p="rec" hidden>
+      <form id="recF" class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px">
+        <label class="f">작업일<input type="date" name="work_date"></label>
+        <label class="f">현장<input name="site" required placeholder="시화 ○○정밀"></label>
+        <label class="f">품목<input name="item" required placeholder="폐전선 325SQ"></label>
+        <label class="f">중량(kg)<input name="weight_kg" inputmode="decimal"></label>
+        <label class="f">단가(원)<input name="unit_price" inputmode="decimal"></label>
+        <label class="f">수율(%)<input name="yield_pct" inputmode="decimal"></label>
+        <label class="f">금액(원)<input name="amount" inputmode="decimal" placeholder="비우면 중량×단가"></label>
+        <label class="f">메모<input name="note"></label>
+        <button class="btn dark fill" style="margin-top:18px;align-self:end">추가</button>
+      </form>
+      <div class="row" style="margin:8px 0"><span id="recSum" class="small"></span><a class="link" href="/api/admin?a=export&type=records">엑셀(CSV) 받기</a></div>
+      <div style="overflow-x:auto"><table class="t" id="recT"><thead><tr><th>작업일</th><th>현장</th><th>품목</th><th>중량</th><th>단가</th><th>수율</th><th>금액</th><th>메모</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div data-p="note" hidden>
+      <form id="noteF" class="card"><label class="f" style="margin:0">메모<textarea name="body" rows="3" placeholder="이번 주 우선순위, 거래처 메모 등"></textarea></label><button class="btn dark fill" style="margin-top:10px">저장</button></form>
+      <div id="noteList"></div>
+    </div>
+  </section>
+</main>
+<script src="/js/config.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

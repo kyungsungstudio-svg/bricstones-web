@@ -1,0 +1,10 @@
+{
+  "name": "bricstones-home",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "resend": "6.39.0",
+    "solapi": "6.1.0"
+  }
+}
