@@ -10,7 +10,7 @@ window.SITE = {
   // 회신 채널: 솔라피(문자·카톡) 연결 전에는 false 로 두면 견적 창에 이메일만 보입니다
   // 광고 전환 추적 — 광고 계정에서 받은 값을 넣으면 켜집니다 (null 이면 꺼짐)
   // 메인 화면 영상(mp4 주소). 비어 있으면 사진+효과로 표시. _m = 휴대폰 세로용
-  heroVideos: { plant: "/media/plant.mp4", plant_m: "/media/plant_m.mp4", fab: "/media/move.mp4", fab_m: "/media/move_m.mp4", press: "", press_m: "" },
+  heroVideos: { plant: "/media/plant.mp4", plant_m: "/media/plant_m.mp4", fab: "/media/move.mp4", fab_m: "/media/move_m.mp4", press: "/media/press.mp4", press_m: "/media/press_m.mp4" },
   tracking: {
     ga4: "G-D43XK60ZQ3", // 구글 애널리틱스 (성별·나이·지역 보고서)
     gtag: "AW-18602170872", // 구글 애즈 브릭스톤 계정 287-048-2276
