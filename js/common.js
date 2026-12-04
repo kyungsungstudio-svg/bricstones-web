@@ -124,15 +124,15 @@
       </div>
       <p id="qPhotoCnt" style="margin:6px 0 0;font-size:12.5px;color:var(--gray)">여러 장을 한 번에 고를 수 있습니다. (최대 30장)</p>
       <div class="thumbs" id="qThumbs"></div>
-      <p style="margin:6px 0 0;font-size:12.5px;color:#b5461d">내 기계는 명판 사진 + 기계 사진 3장 이상, 기기명·대수·생산년도를 정확히 적으면 1대당 주유권·상품권 ${((S.reward||{}).perUnit||10000)/10000}만원(최대 ${((S.reward||{}).max||50000)/10000}만원), 판매 시 추가 대금을 드립니다. 등록비는 없습니다.</p>
+      <p hidden style="margin:6px 0 0;font-size:12.5px;color:#b5461d">내 기계는 명판 포함 사진 3장 이상, 기기명·대수·생산년도를 정확히 적으면 1대당 주유권·상품권 ${((S.reward||{}).perUnit||10000)/10000}만원(최대 ${((S.reward||{}).max||50000)/10000}만원), 판매 시 추가 대금을 드립니다. 등록비는 없습니다.</p>
       </div>
       ${MSG.kakao || MSG.sms ? `<span class="f">접수 확인을 받을 곳 (여러 개 선택)</span>
       <div class="chips">
         ${MSG.kakao ? `<label><input class="sr" type="checkbox" name="ch" value="kakao" checked><span>카카오톡</span></label>` : ""}
         ${MSG.sms ? `<label><input class="sr" type="checkbox" name="ch" value="sms" ${MSG.kakao ? "" : "checked"}><span>문자</span></label>` : ""}
-        <label><input class="sr" type="checkbox" name="ch" value="email"><span>이메일</span></label>
+        <label><input class="sr" type="checkbox" name="ch" value="email" checked><span>이메일</span></label>
       </div>
-      ${MSG.kakao && MSG.sms ? `<p class="note" style="margin:6px 0 0">카카오톡을 받을 수 없는 번호면 문자로 보내드립니다.</p>` : ""}` : `<label class="agree" style="margin-top:14px"><input type="checkbox" name="ch" value="email"><span>접수 내용을 <b>이메일</b>로도 받기 (위에 이메일을 적어 주세요)</span></label>
+      ${MSG.kakao && MSG.sms ? `<p class="note" style="margin:6px 0 0">카카오톡을 받을 수 없는 번호면 문자로 보내드립니다.</p>` : ""}` : `<label class="agree" style="margin-top:14px"><input type="checkbox" name="ch" value="email" checked><span>접수 내용을 <b>이메일</b>로도 받기</span></label>
       <p class="note" style="margin:6px 0 0">보내시면 접수번호가 바로 화면에 나오고, 담당자가 확인 후 연락드립니다.</p>`}
       <input name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
       <label class="agree"><input type="checkbox" name="agree" required><span>견적 회신을 위해 이름·연락처·현장 정보를 수집하는 데 동의합니다. 상담 완료 후 1년간 보관하며, <a class="link" href="/privacy">개인정보처리방침</a>을 따릅니다. (필수)</span></label>
@@ -275,8 +275,8 @@
   });
   const drawShots = () => {
     const p = shots.filter((x) => x.kind === "plate").length;
-    $("#qThumbs").innerHTML = shots.map((x, i) => `<span class="th">${x.kind === "plate" ? '<i>명판</i>' : ""}<img src="${x.url}" alt="${x.kind === "plate" ? "명판" : "기계"} 사진"><button type="button" data-rm="${i}" aria-label="사진 빼기">×</button></span>`).join("");
-    $("#qPhotoCnt").textContent = shots.length ? `명판 ${p}장 · 기계 ${shots.length - p}장 (총 ${shots.length}장)` : "여러 장을 한 번에 고를 수 있습니다. (최대 30장)";
+    $("#qThumbs").innerHTML = shots.map((x, i) => `<span class="th" data-flip="${i}" title="누르면 명판/기계 바꾸기" style="cursor:pointer">${x.kind === "plate" ? '<i>명판</i>' : ""}<img src="${x.url}" alt="${x.kind === "plate" ? "명판" : "기계"} 사진"><button type="button" data-rm="${i}" aria-label="사진 빼기">×</button></span>`).join("");
+    $("#qPhotoCnt").textContent = shots.length ? `명판 ${p}장 · 기계 ${shots.length - p}장 (총 ${shots.length}장) · 사진을 누르면 명판↔기계 바꾸기` : "여러 장을 한 번에 고를 수 있습니다. (최대 30장)";
   };
   document.querySelectorAll("#quoteForm [data-kind]").forEach((inp) => inp.addEventListener("change", async (e) => {
     const kind = e.target.dataset.kind, files = [...e.target.files].slice(0, Math.max(0, 30 - shots.length));
@@ -284,7 +284,7 @@
     for (const f of files) { try { const blob = await shrink(f); shots.push({ blob, kind, url: URL.createObjectURL(blob) }); } catch (_) {} }
     e.target.value = ""; drawShots();
   }));
-  $("#qThumbs").addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (!b) return; const [x] = shots.splice(Number(b.dataset.rm), 1); URL.revokeObjectURL(x.url); drawShots(); });
+  $("#qThumbs").addEventListener("click", (e) => { const fl = !e.target.closest("[data-rm]") && e.target.closest("[data-flip]"); if (fl) { const x = shots[Number(fl.dataset.flip)]; if (x) { x.kind = x.kind === "plate" ? "photo" : "plate"; drawShots(); } return; } const b = e.target.closest("[data-rm]"); if (!b) return; const [x] = shots.splice(Number(b.dataset.rm), 1); URL.revokeObjectURL(x.url); drawShots(); });
   const toDataUrl = (blob) => new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
   async function uploadShots(onStep) {
     if (!shots.length) return { paths: [], legacy: [] };

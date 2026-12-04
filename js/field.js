@@ -124,7 +124,7 @@
     cur = i; const it = ITEMS[i]; it.ai = it.ai || {};
     $$("[data-i]").forEach((el) => {
       const k = el.dataset.i, v = it[k];
-      if (el.type === "checkbox") el.checked = !!v; else if (v != null && v !== "") el.value = v; else if (el.tagName !== "SELECT") el.value = k === "qty" ? "1" : "";
+      if (el.type === "checkbox") el.checked = !!v; else if (v != null && v !== "") el.value = v; else if (el.tagName === "SELECT") el.selectedIndex = 0; else el.value = k === "qty" ? "1" : "";
       el.classList.toggle("ai", !!it.ai[k]);
     });
     $("#kind").value = it.kind || "etc";
