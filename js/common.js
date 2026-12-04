@@ -76,7 +76,7 @@
       </div>
       <label class="f">업체명 / 성함 *<input name="name" required autocomplete="name" placeholder="○○정밀 김부장"></label>
       <label class="f">휴대폰 *<input name="phone" type="tel" required autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000"></label>
-      <label class="f">이메일<input name="email" type="email" autocomplete="email" placeholder="선택 사항"></label>
+      <label class="f">이메일 *<input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="name@company.com"></label>
       <span class="f" id="qLocLab">기계 실물 위치 * <span style="font-size:12px">(기계가 지금 있는 곳)</span></span>
       <div style="display:grid;grid-template-columns:96px 1fr;gap:6px;margin-top:8px">
         <select name="sido" aria-label="시·도" style="width:100%;box-sizing:border-box;padding:12px 8px;border:1px solid var(--rule);background:#fff;font-size:16px;color:var(--dark)"><option value="">시·도</option><option>서울</option><option>부산</option><option>대구</option><option>인천</option><option>광주</option><option>대전</option><option>울산</option><option>세종</option><option>경기</option><option>강원</option><option>충북</option><option>충남</option><option>전북</option><option>전남</option><option>경북</option><option>경남</option><option>제주</option></select>
@@ -309,6 +309,13 @@
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.target.value.trim())) $('#quoteForm [value="email"]').checked = true;
   });
 
+  (() => {
+    const st = document.createElement("style");
+    st.textContent = ".q-bad{outline:2px solid #d0342c!important;outline-offset:2px;animation:qshake .3s}.q-miss{color:#d0342c;font-size:14px;font-weight:500;margin:6px 0 0}@keyframes qshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}";
+    document.head.appendChild(st);
+    const clr = (e) => { const b = e.target.closest(".q-bad") || (e.target.closest("form") && e.target.closest("form").querySelector(".q-bad")); if (!b || !b.contains(e.target) && b !== e.target) return; b.classList.remove("q-bad"); const m = b.closest("label.f") ? b.closest("label.f").nextElementSibling : b.nextElementSibling; if (m && m.classList.contains("q-miss")) m.remove(); else { const m2 = b.parentNode && b.parentNode.nextElementSibling; if (m2 && m2.classList && m2.classList.contains("q-miss")) m2.remove(); } };
+    $("#quoteForm").addEventListener("input", clr); $("#quoteForm").addEventListener("change", clr);
+  })();
   $("#quoteForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target, out = $("#qResult"), btn = f.querySelector('[type="submit"]');
@@ -325,17 +332,33 @@
     try { data.src = JSON.parse(sessionStorage.getItem("bs_src") || "null"); } catch (_) {}
     data.detail = [...(data.broker ? [`[소개] 소유주 동의: ${data.broker.consent}${data.broker.visit ? ` · 실물 확인: ${data.broker.visit}` : ""}`] : []), ...data.items.map((i) => `[${i.line || "라인 미정"}] ${i.name} × ${i.qty || "?"}대${i.year ? ` · ${i.year}년` : ""}${i.cap ? ` · ${i.cap}` : ""}`),
       ...data.needs.map((i) => `[구함] ${i.name} × ${i.qty || "?"}대${i.spec ? ` (${i.spec})` : ""}`), f.detail.value.trim()].filter(Boolean).join("\n");
-    if (!data.name || !data.phone) return show("이름과 휴대폰 번호를 적어 주세요.");
-    if (!buyMode() && (!f.sido.value || !f.sigungu.value.trim())) return show("기계가 있는 시·도와 시·군·구를 적어 주세요.");
-    if (buyMode() ? !data.needs.length : !data.items.length) return show(buyMode() ? "필요한 설비를 한 줄 이상 적어 주세요." : "처리할 기기를 한 줄 이상 적어 주세요.");
+    // 빠진 칸: 그 칸으로 이동, 빨간 테두리, 바로 아래 안내 문구, 진동
+    const need = (el, msg) => {
+      f.querySelectorAll(".q-miss").forEach((x) => x.remove()); f.querySelectorAll(".q-bad").forEach((x) => x.classList.remove("q-bad"));
+      el = el || f; el.classList.add("q-bad");
+      const m = document.createElement("p"); m.className = "q-miss"; m.setAttribute("role", "alert"); m.textContent = "⚠ " + msg;
+      (el.tagName === "INPUT" || el.tagName === "SELECT" ? (el.closest("label.f") || el.parentNode) : el).insertAdjacentElement("afterend", m);
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      const fo = el.matches("input,select,textarea") ? el : el.querySelector("input:not([type=hidden]):not(.sr),select,textarea");
+      if (fo) setTimeout(() => { try { fo.focus({ preventScroll: true }); } catch (_) {} }, 350);
+      try { navigator.vibrate && navigator.vibrate(120); } catch (_) {}
+      out.hidden = false; out.innerHTML = esc(msg);
+    };
+    if (!data.name) return need(f.name, "업체명이나 성함을 적어 주세요.");
+    if (!data.phone) return need(f.phone, "휴대폰 번호를 적어 주세요.");
+    if (!data.email) return need(f.email, "이메일 주소를 적어 주세요. 견적서를 보내드립니다.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return need(f.email, "이메일 주소가 맞는지 확인해 주세요. (예: name@company.com)");
+    if (!buyMode() && !f.sido.value) return need(f.sido, "기계가 있는 시·도를 골라 주세요.");
+    if (!buyMode() && !f.sigungu.value.trim()) return need(f.sigungu, "기계가 있는 시·군·구를 적어 주세요. (예: 시흥시)");
+    if (buyMode() ? !data.needs.length : !data.items.length) return buyMode() ? need($("#qNeedBox"), "필요한 설비를 한 줄 이상 적어 주세요.") : need($("#qItems"), "처리할 기계 이름과 수량을 한 줄 이상 적어 주세요.");
     if (!buyMode() && f.src.value === "직접") {
       const plates = shots.filter((x) => x.kind === "plate").length;
-      if (!plates) return show("명판 사진을 1장 이상 올려 주세요. (제조사·모델·연식이 적힌 판)");
-      if (shots.length < 3) return show(`사진은 명판 포함 3장 이상 필요합니다. (지금 ${shots.length}장)`);
+      if (!plates) return need($("#qPhotoBox"), "명판 사진을 1장 이상 올려 주세요. (제조사·모델·연식이 적힌 판)");
+      if (shots.length < 3) return need($("#qPhotoBox"), `사진은 명판 포함 3장 이상 필요합니다. (지금 ${shots.length}장)`);
     }
-    if (!ch.length && (MSG.kakao || MSG.sms)) return show("접수 확인을 받을 곳을 하나 이상 골라 주세요.");
-    if (data.channels.email && !data.email) return show("이메일로 받으시려면 이메일 주소를 적어 주세요.");
-    if (!data.agree) return show("개인정보 수집에 동의해 주셔야 접수됩니다.");
+    if (!ch.length && (MSG.kakao || MSG.sms)) return need(f.querySelector('[name="ch"]').closest("div") || f.querySelector('[name="ch"]'), "접수 확인을 받을 곳을 하나 이상 골라 주세요.");
+    if (!data.agree) return need(f.agree.closest("label"), "개인정보 수집 동의에 체크해 주셔야 접수됩니다.");
+    f.querySelectorAll(".q-miss").forEach((x) => x.remove()); f.querySelectorAll(".q-bad").forEach((x) => x.classList.remove("q-bad"));
     btn.disabled = true; btn.textContent = shots.length ? "사진 올리는 중…" : "보내는 중…";
     try {
       const up = await uploadShots((n, t) => (btn.textContent = `사진 올리는 중 ${n}/${t}`));

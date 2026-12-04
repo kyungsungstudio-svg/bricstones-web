@@ -132,7 +132,7 @@ module.exports = async function handler(req, res) {
   if (!body.agree) return res.status(400).json({ ok: false, error: "개인정보 수집에 동의해 주세요." });
   if (!d.name || !d.detail) return res.status(400).json({ ok: false, error: "이름과 문의 내용을 입력해 주세요." });
   if (!/^01\d{8,9}$/.test(d.phone)) return res.status(400).json({ ok: false, error: "휴대폰 번호를 확인해 주세요." });
-  if (channels.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return res.status(400).json({ ok: false, error: "이메일 주소를 확인해 주세요." });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return res.status(400).json({ ok: false, error: "이메일 주소를 확인해 주세요." });
 
   // 접수번호 + 저장
   const k = kstDate();
