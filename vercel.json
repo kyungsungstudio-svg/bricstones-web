@@ -38,6 +38,15 @@
       ]
     },
     {
+      "source": "/field",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/img/(.*)",
       "headers": [
         {
@@ -55,5 +64,10 @@
       "path": "/api/cron-prices",
       "schedule": "10 22 * * *"
     }
-  ]
+  ],
+  "functions": {
+    "api/field.js": {
+      "maxDuration": 30
+    }
+  }
 }

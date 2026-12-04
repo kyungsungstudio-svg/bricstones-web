@@ -58,4 +58,34 @@ async function ask(system, text, { maxTokens = 500, timeoutMs = 15000 } = {}) {
   } catch (e) { console.error("gemini", e.message); return null; } finally { clearTimeout(t); }
 }
 
-module.exports = { answer, ask, ready };
+// 현장 실사: 사진 1장을 읽어 JSON으로 돌려줍니다 (관리자 전용)
+const READ_GUIDE = `너는 산업기기 실사 보조다. 사진에서 보이는 글자·숫자만 읽어 JSON 하나로만 답한다. 추측 금지, 안 보이면 null.
+사진 종류를 판단한다: "명판"(제조사 명판·라벨), "시간"(컨트롤러·계기판의 운전/전원/주축/부하 시간·카운터 화면), "백래시"(화낙 등 파라미터 1851/1852 화면), "기타".
+JSON 키: {"type":"명판|시간|백래시|기타","maker":문자열,"model":문자열,"serial":문자열,"year":숫자(제조년 4자리),"spec":"용량·출력·전압 등 핵심 사양 한 줄",
+"power_h":숫자(전원·통전 시간, 시간 단위),"active_h":숫자(주축·실가동·부하·운전 시간, 시간 단위),"count":숫자(공구교환·기동·샷 횟수),
+"backlash":{"x":숫자,"y":숫자,"z":숫자}(1851 값 그대로),"kind_hint":"기기 종류 추정(예: 머시닝센터, 스크류 공기압축기)","note":"읽은 근거 한 줄"}
+시간이 "12345:30" 또는 "12345H 30M"이면 시간 단위 숫자 12345.5로, 분·초만 있으면 시간으로 환산한다. 제조년월(예: 2019.05, MFG 2019)이면 year=2019.`;
+
+async function readPhoto(base64, mime = "image/jpeg", { timeoutMs = 25000 } = {}) {
+  if (!ready()) return { error: "AI 키(GEMINI_API_KEY)가 아직 설정되지 않았습니다." };
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${env.GEMINI_VISION_MODEL || MODEL()}:generateContent`, {
+      method: "POST", signal: ctl.signal,
+      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: READ_GUIDE }] },
+        contents: [{ role: "user", parts: [{ inline_data: { mime_type: mime, data: base64 } }, { text: "이 사진을 읽어 JSON으로." }] }],
+        generationConfig: { maxOutputTokens: 600, temperature: 0, responseMimeType: "application/json" },
+      }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { console.error("gemini-vision", r.status, j.error && j.error.message); return { error: "사진 읽기 실패 (" + r.status + ")" }; }
+    const text = ((j.candidates || [])[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
+    const m = text.match(/\{[\s\S]*\}/);
+    try { return JSON.parse(m ? m[0] : text); } catch { return { error: "읽은 내용을 정리하지 못했습니다.", raw: text.slice(0, 300) }; }
+  } catch (e) { return { error: e.name === "AbortError" ? "시간 초과" : e.message }; }
+  finally { clearTimeout(t); }
+}
+
+module.exports = { answer, ask, ready, readPhoto };

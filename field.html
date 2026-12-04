@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14161a">
+<title>현장 실사 | BRICSTONES</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+*{box-sizing:border-box}
+body{background:#f3f2ef;color:#16181c;font-size:16px;margin:0;font-family:"Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+.top{position:sticky;top:0;z-index:5;background:#14161a;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
+.top b{font-weight:700;letter-spacing:.04em;font-size:15px}.top .sp{flex:1}
+.top button{background:none;border:1px solid #444;color:#fff;padding:7px 12px;font-size:14px;border-radius:6px}
+main{max-width:720px;margin:0 auto;padding:14px 14px 120px}
+h2{font-size:19px;margin:18px 2px 10px}
+.card{background:#fff;border:1px solid #e2e0da;border-radius:10px;padding:14px;margin-bottom:10px}
+label.f{display:block;font-size:13px;color:#666;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #d6d3cc;border-radius:8px;background:#fff;color:inherit}
+input.ai{background:#fff7dd;border-color:#e7c55a}
+textarea{min-height:70px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}input,select{min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:14px 16px;font:inherit;font-weight:500;cursor:pointer;background:#14161a;color:#fff}
+.btn.w{width:100%}.btn.lt{background:#fff;color:#14161a;border:1px solid #cfcac0}.btn.am{background:#e0a400;color:#14161a}.btn.sm{padding:9px 12px;font-size:14px;border-radius:8px}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.muted{color:#777;font-size:13px}.err{color:#c0392b;font-size:14px}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer}
+.li .n{font-weight:500}.li .v{text-align:right;white-space:nowrap;font-weight:700}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:#eee;margin:2px 4px 0 0}
+.tag.warn{background:#fde2dc;color:#a5301b}.tag.ok{background:#e1f2e6;color:#1d6b38}.tag.ai{background:#fff1c2;color:#7a5a00}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.shots div{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#ddd}
+.shots img{width:100%;height:100%;object-fit:cover}
+.shots span{position:absolute;left:4px;bottom:4px;font-size:11px;background:rgba(0,0,0,.7);color:#fff;padding:1px 6px;border-radius:10px}
+.seg{display:flex;border:1px solid #d6d3cc;border-radius:8px;overflow:hidden;flex:0 0 auto}
+.seg button{border:0;background:#fff;padding:8px 10px;font:inherit;font-size:13px;color:#555}
+.seg button.on[data-v=ok]{background:#1d6b38;color:#fff}.seg button.on[data-v=unk]{background:#888;color:#fff}.seg button.on[data-v=bad]{background:#b23a22;color:#fff}
+.chk{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f0eee9;font-size:15px}
+.res{background:#14161a;color:#fff;border-radius:12px;padding:16px}
+.res .big{font-size:28px;font-weight:700;margin:2px 0 8px}
+.res table{width:100%;font-size:14px;border-collapse:collapse}.res td{padding:5px 0;border-top:1px solid #2a2d33}.res td:last-child{text-align:right}
+.res .tag{background:#3a2b22;color:#ffb59e}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e0da;padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:8px;z-index:6}
+.dock .btn{flex:1}
+.hint{background:#f6f4ee;border-radius:8px;padding:10px 12px;font-size:13px;color:#555;margin-top:8px}
+.prog{font-size:13px;color:#7a5a00;margin-top:8px}
+[hidden]{display:none!important}
+@media print{.top,.dock,.noprint{display:none!important}body{background:#fff}main{padding:0}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top"><b>BRICSTONES 현장 실사</b><span class="sp"></span><button id="toList" hidden>목록</button></div>
+<main>
+  <section id="login" class="card" hidden>
+    <h2>로그인</h2>
+    <form id="lf"><input type="password" name="pw" placeholder="관리자 비밀번호" autocomplete="current-password"><button class="btn w" style="margin-top:10px">들어가기</button></form>
+    <p class="err" id="lerr"></p>
+  </section>
+
+  <section id="vList" hidden>
+    <div class="row"><h2 style="flex:3">실사 현장</h2><button class="btn sm" id="newS">+ 새 실사</button></div>
+    <p class="err" id="warn"></p>
+    <div id="sList"></div>
+  </section>
+
+  <section id="vSurvey" hidden>
+    <div class="card">
+      <div class="g2">
+        <div><label class="f">의뢰사</label><input data-s="client"></div>
+        <div><label class="f">실사자</label><input data-s="inspector"></div>
+      </div>
+      <label class="f">주소</label><input data-s="address">
+      <div class="g2">
+        <div><label class="f">실사일</label><input type="date" data-s="survey_date"></div>
+        <div><label class="f">기준일</label><input type="date" data-s="base_date"></div>
+      </div>
+      <div><label class="f">용도</label><select data-s="purpose"><option>매입 검토</option><option>위탁 매각</option><option>담보 평가 의견</option><option>파산·회생</option><option>내부 참고</option></select></div>
+      <label class="f">가정 사항</label><textarea data-s="assumptions" placeholder="예: 전원 미인가로 가동 확인 불가, 반출 동선 미확인"></textarea>
+    </div>
+    <div id="tot" class="res" hidden></div>
+    <h2>기기 <span class="muted" id="cnt"></span></h2>
+    <div id="iList"></div>
+    <button class="btn lt w" id="addI">+ 기기 추가 (사진부터)</button>
+    <div class="row noprint" style="margin-top:14px">
+      <button class="btn lt sm" id="csv">CSV 내려받기</button>
+      <button class="btn lt sm" onclick="print()">인쇄·PDF</button>
+      <button class="btn lt sm" id="delS">삭제</button>
+    </div>
+  </section>
+
+  <section id="vItem" hidden>
+    <div class="card">
+      <div class="row">
+        <label class="btn am" style="flex:2">📷 사진 찍기·고르기<input type="file" id="ph" accept="image/*" multiple hidden></label>
+        <button class="btn lt" id="noRead" title="읽기 없이 사진만 보관">보관만</button>
+      </div>
+      <div class="hint">명판 → 컨트롤러 시간 화면 → 백래시(1851) 화면 → 전체 외관 순서로 찍으면 칸이 자동으로 채워집니다. <b>노란 칸</b>은 사진에서 읽은 값이니 눈으로 한 번 확인하세요.</div>
+      <div class="prog" id="prog"></div>
+      <div class="shots" id="shots"></div>
+    </div>
+
+    <div class="card">
+      <label class="f">기기 종류</label><select data-i="kind" id="kind"></select>
+      <div class="g2">
+        <div><label class="f">제조사</label><input data-i="maker"></div>
+        <div><label class="f">제조사 등급</label><select data-i="maker_grade"></select></div>
+        <div><label class="f">모델</label><input data-i="model"></div>
+        <div><label class="f">제조번호</label><input data-i="serial"></div>
+        <div><label class="f">연식</label><input data-i="year" inputmode="numeric" placeholder="2019"></div>
+        <div><label class="f">수량</label><input data-i="qty" inputmode="numeric" value="1"></div>
+      </div>
+      <label class="f">핵심 사양</label><input data-i="spec" placeholder="용량·출력·전압 등">
+      <div class="g2">
+        <div><label class="f">신품가 (만원)</label><input data-i="new_price" inputmode="numeric"></div>
+        <div><label class="f">대당 무게 (톤, 모르면 비움)</label><input data-i="ton" inputmode="decimal"></div>
+      </div>
+      <label class="chk" style="border:0"><span>명판 실물 확인</span><input type="checkbox" data-i="plate_ok" style="width:24px;height:24px"></label>
+    </div>
+
+    <div class="card" id="recCard">
+      <b>사용 기록 (마일리지)</b> <span class="muted" id="ctr"></span>
+      <div class="g3">
+        <div><label class="f">전원 시간</label><input data-i="power_h" inputmode="decimal"></div>
+        <div><label class="f">실가동 시간</label><input data-i="active_h" inputmode="decimal"></div>
+        <div><label class="f">공구교환·기동</label><input data-i="count" inputmode="numeric"></div>
+      </div>
+      <div class="g3" id="blRow">
+        <div><label class="f">백래시 X</label><input data-i="bx" inputmode="decimal"></div>
+        <div><label class="f">백래시 Y</label><input data-i="by" inputmode="decimal"></div>
+        <div><label class="f">백래시 Z</label><input data-i="bz" inputmode="decimal"></div>
+      </div>
+      <label class="f">기록 상태</label><select data-i="record"><option value="">자동 판단</option><option>장치 없음</option></select>
+      <div class="hint">기록 사진이 없거나 숫자가 맞지 않으면 상태 등급이 자동으로 '나쁨' 이하로 묶입니다. 제출되면 다시 평가됩니다.</div>
+    </div>
+
+    <div class="card">
+      <b>점검 항목</b> <span class="muted">확인 / 미확인 / 불량</span>
+      <div id="checks"></div>
+    </div>
+
+    <div class="card">
+      <div class="g2">
+        <div><label class="f">가동 여부</label><select data-i="running"><option>가동</option><option>정지</option><option>확인 불가</option></select></div>
+        <div><label class="f">상태 등급</label><select data-i="grade"></select></div>
+        <div><label class="f">반출 난이도</label><select data-i="removal"></select></div>
+        <div><label class="f">서류</label><input data-i="docs" placeholder="매뉴얼·검사증 등"></div>
+      </div>
+      <label class="f">기능 시험</label><input data-i="test" placeholder="예: 무부하 30분 운전, 이상음 없음">
+      <label class="f">측정값</label><input data-i="measure" placeholder="예: 주축 런아웃 0.004mm, 두께 5.8t">
+      <label class="f">가장 심한 결함</label><input data-i="worst">
+      <label class="f">메모</label><textarea data-i="memo"></textarea>
+    </div>
+
+    <div class="res" id="iRes" hidden></div>
+    <button class="btn lt w noprint" id="delI" style="margin-top:10px">이 기기 빼기</button>
+  </section>
+</main>
+
+<div class="dock" id="dockS" hidden><button class="btn" id="saveS">저장</button></div>
+<div class="dock" id="dockI" hidden><button class="btn lt" id="calcI">계산</button><button class="btn" id="doneI">확인 · 목록으로</button></div>
+
+<script src="/js/field.js"></script>
+</body>
+</html>
