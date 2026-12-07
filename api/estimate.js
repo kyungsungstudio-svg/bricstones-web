@@ -26,12 +26,19 @@ const cleanMultiline = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\
 const digits = (v) => String(v || "").replace(/\D/g, "");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+const SLOTS = ["오전 9~12시", "오후 1~3시", "오후 3~6시", "시간 무관"];
+const WD = "일월화수목금토";
+const visitLabel = (v) => { const [y, m, dd] = v.date.split("-").map(Number); return `${v.rank}순위 ${m}/${dd}(${WD[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]}) ${v.slot}`; };
+const visitLines = (d) => (d.visits || []).map(visitLabel).join("\n");
+const mapUrl = (d) => d.location ? "https://map.naver.com/p/search/" + encodeURIComponent(d.location.replace(" · ", " ")) : "";
+
 function customerText(d) {
   return (
     `[브릭스톤] ${d.name}님, 가견적 문의가 접수되었습니다.\n\n` +
     (d.receiptNo ? `■ 접수번호: ${d.receiptNo}\n` : "") +
     `■ 문의 유형: ${d.reqType}\n` +
-    `■ 현장: ${d.location || "확인 예정"}\n\n` +
+    `■ 현장: ${d.location || "확인 예정"}\n` +
+    (d.visits && d.visits.length ? `■ 방문 희망: ${d.visits.map(visitLabel).join(" / ")}\n` : "") + `\n` +
     `담당자가 확인 후 빠르게 연락드리겠습니다.\n` +
     `직통: ${OFFICE_PHONE}`
   );
@@ -53,8 +60,11 @@ function ownerEmailHtml(d, channels) {
   const rows = [
     ["업체명/성함", d.name], ["휴대폰", d.phone], ["이메일", d.email || "-"],
     ["문의 유형", d.reqType], ["현장 위치/규모", d.location || "-"],
+    ...(d.visits && d.visits.length ? [["방문 희망 일정", visitLines(d)]] : []),
+    ...(d.visitContact ? [["현장 도착 시 찾을 분", d.visitContact]] : []),
     ["손님이 고른 회신 채널", channels.join(", ") || "-"],
-  ].map(([k, v]) => `<tr><td style="padding:6px 12px;color:#666">${esc(k)}</td><td style="padding:6px 12px">${esc(v)}</td></tr>`).join("");
+  ].map(([k, v]) => `<tr><td style="padding:6px 12px;color:#666;vertical-align:top">${esc(k)}</td><td style="padding:6px 12px;white-space:pre-line${k === "방문 희망 일정" ? ";font-weight:600" : ""}">${esc(v)}</td></tr>`).join("")
+    + (mapUrl(d) ? `<tr><td style="padding:6px 12px;color:#666">지도</td><td style="padding:6px 12px"><a href="${esc(mapUrl(d))}">네이버 지도에서 현장 위치 열기</a></td></tr>` : "");
   return `<div style="font-family:sans-serif;font-size:14px;color:#141414">
     <h2 style="font-weight:500">새 가견적 문의</h2>
     <table style="border-collapse:collapse">${rows}</table>
@@ -72,7 +82,9 @@ function customerEmailHtml(d) {
     <table style="border-collapse:collapse;margin:16px 0">
       <tr><td style="padding:4px 12px 4px 0;color:#666">문의 유형</td><td>${esc(d.reqType)}</td></tr>
       <tr><td style="padding:4px 12px 4px 0;color:#666">현장</td><td>${esc(d.location || "확인 예정")}</td></tr>
+      ${d.visits && d.visits.length ? `<tr><td style="padding:4px 12px 4px 0;color:#666;vertical-align:top">방문 희망</td><td style="white-space:pre-line">${esc(visitLines(d))}</td></tr>` : ""}
     </table>
+    ${d.visits && d.visits.length ? `<p>방문 일정은 담당자가 전화로 확정해 드립니다.</p>` : ""}
     <p style="white-space:pre-line;color:#444;border-left:2px solid #ddd;padding-left:12px">${esc(d.detail)}</p>
     <p>급하신 경우 직통 ${OFFICE_PHONE}으로 전화 주세요.</p>
     <p style="color:#888;font-size:13px">BRICSTONES · bricstones.com</p>
@@ -121,7 +133,14 @@ module.exports = async function handler(req, res) {
     line: clean(i && i.line, 30), name: clean(i && i.name, 60), qty: Math.min(9999, parseInt(i && i.qty, 10) || 0) || null,
     year: /^(19|20)\d{2}$/.test(String(i && i.year)) ? Number(i.year) : null, cap: clean(i && i.cap, 60) })).filter((i) => i.name);
   const source = ["직접", "소개", "구매"].includes(body.source) ? body.source : "직접";
-  const broker = source === "소개" && body.broker ? { consent: clean(body.broker.consent, 10), visit: clean(body.broker.visit, 60) } : null;
+  // 현장 방문 희망 일정 1·2·3순위 (날짜 YYYY-MM-DD + 정해진 시간대만 받음)
+  d.visits = (Array.isArray(body.visits) ? body.visits : []).slice(0, 3)
+    .map((v, i) => ({ rank: i + 1, date: String(v && v.date || ""), slot: String(v && v.slot || "") }))
+    .filter((v) => /^20\d{2}-\d{2}-\d{2}$/.test(v.date) && !isNaN(Date.parse(v.date)) && SLOTS.includes(v.slot));
+  d.visits.forEach((v, i) => (v.rank = i + 1));
+  d.visitContact = clean(body.visitContact, 60);
+  if (d.visits.length || d.visitContact) d.detail = ([d.visits.length ? "[방문 희망]\n" + visitLines(d) : "", d.visitContact ? "[현장 담당] " + d.visitContact : ""].filter(Boolean).join("\n") + "\n" + d.detail).slice(0, 2300);
+  const broker = source === "소개" && body.broker ? { consent: clean(body.broker.consent, 10), visit: d.visits.length ? visitLabel(d.visits[0]) : "" } : null;
   d.source = source;
   const needs = (Array.isArray(body.needs) ? body.needs : []).slice(0, 20).map((i) => ({
     name: clean(i && i.name, 60), qty: Math.min(9999, parseInt(i && i.qty, 10) || 0) || null, spec: clean(i && i.spec, 80) })).filter((i) => i.name);

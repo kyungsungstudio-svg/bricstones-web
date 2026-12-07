@@ -83,6 +83,15 @@
         <input name="sigungu" aria-label="시·군·구" placeholder="시·군·구 (예: 시흥시)" maxlength="30" style="width:100%;min-width:0;box-sizing:border-box;padding:12px 10px;border:1px solid var(--rule);background:#fff;font-size:16px">
       </div>
       <input name="locDetail" aria-label="공단·상세 위치" placeholder="공단·상세 위치, 규모 (선택) 예: 시화공단 · 300평" maxlength="80" style="width:100%;box-sizing:border-box;margin-top:6px;padding:12px 10px;border:1px solid var(--rule);background:#fff;font-size:16px">
+      <div id="qVisit">
+      <span class="f" id="qVisitLab">현장 방문 희망 일정 * <span style="font-size:12px">(1순위 필수 · 2·3순위는 선택)</span></span>
+      ${[1, 2, 3].map((n) => `<div class="qv" data-rank="${n}" style="display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;margin-top:8px;align-items:center">
+        <b style="font-size:13px;color:var(--dark)">${n}순위</b>
+        <input type="date" name="vDate${n}" aria-label="${n}순위 날짜" style="width:100%;min-width:0;box-sizing:border-box;padding:11px 8px;border:1px solid var(--rule);background:#fff;font-size:16px;color:var(--dark)">
+        <select name="vSlot${n}" aria-label="${n}순위 시간대" style="width:100%;min-width:0;box-sizing:border-box;padding:12px 6px;border:1px solid var(--rule);background:#fff;font-size:15px;color:var(--dark)"><option value="">시간대</option><option>오전 9~12시</option><option>오후 1~3시</option><option>오후 3~6시</option><option>시간 무관</option></select>
+      </div>`).join("")}
+      <label class="f">현장 도착 시 찾을 분·연락처 <span style="font-size:12px">(신청자와 다르면)</span><input name="vContact" maxlength="60" placeholder="예: 공장장 박○○ 010-0000-0000 · 2동 뒤편 출입"></label>
+      </div>
       <div id="qSell">
       <span class="f">누구의 기계인가요?</span>
       <div class="chips" style="grid-template-columns:1fr 1fr">
@@ -96,7 +105,6 @@
           <label><input class="sr" type="radio" name="consent" value="동의 받음"><span>동의 받음</span></label>
           <label><input class="sr" type="radio" name="consent" value="확인 전" checked><span>확인 전</span></label>
         </div>
-        <label class="f">실물 확인 가능 날짜<input name="visit" placeholder="예: 12월 첫째 주 평일" maxlength="60"></label>
       </div>
       <span class="f">처리할 기기 * <span style="font-size:12px">(라인별로 적어 주세요)</span></span>
       <div id="qItems"></div>
@@ -248,6 +256,7 @@
     const buy = buyMode();
     document.getElementById("qBroker").hidden = buy || !document.querySelector('#quoteForm [name="src"][value="소개"]:checked');
     document.getElementById("qSell").hidden = buy;
+    document.getElementById("qVisit").hidden = buy;
     document.getElementById("qPhotoLab").innerHTML = buy ? '참고 사진 <span style="font-size:12px">(선택)</span>' : document.querySelector('#quoteForm [name="src"][value="소개"]:checked') ? '사진 <span style="font-size:12px">(명판 포함 · 많을수록 좋습니다)</span>' : '사진 * <span style="font-size:12px">(명판 포함 3장 이상 · 많을수록 정확합니다)</span>';
     document.getElementById("qLocLab").innerHTML = buy ? '설비 받을 지역 <span style="font-size:12px">(선택)</span>' : '기계 실물 위치 * <span style="font-size:12px">(기계가 지금 있는 곳)</span>';
     document.getElementById("qNeedLab").innerHTML = buy ? '필요한 설비 * <span style="font-size:12px">(기기명 · 대수 · 희망 사양/예산)</span>' : '교체할 때 필요한 설비 <span style="font-size:12px">(선택 · 정리하는 라인 자리에 들일 설비를 함께 구해 드립니다)</span>';
@@ -260,6 +269,7 @@
   });
   document.getElementById("quoteForm").addEventListener("change", (e) => { if (e.target.name === "reqType" || e.target.name === "src") syncMode(); });
   addNeed();
+  document.querySelectorAll('#quoteForm input[type="date"]').forEach((i) => (i.min = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)));
 
   // 사진: 휴대폰 원본을 1600px JPEG로 줄이고, 저장소에 바로 올림 (명판/기계 구분, 최대 30장)
   let shots = [];
@@ -326,11 +336,13 @@
       location: [f.sido.value, f.sigungu.value.trim()].filter(Boolean).join(" ") + (f.locDetail.value.trim() ? " · " + f.locDetail.value.trim() : ""),
       website: f.website.value,
       items: buyMode() ? [] : readItems(), source: buyMode() ? "구매" : f.src.value,
-      broker: !buyMode() && f.src.value === "소개" ? { consent: f.consent.value, visit: f.visit.value.trim() } : null, needs: readNeeds(),
+      broker: !buyMode() && f.src.value === "소개" ? { consent: f.consent.value } : null, needs: readNeeds(),
+      visits: buyMode() ? [] : [1, 2, 3].map((n) => ({ rank: n, date: f["vDate" + n].value, slot: f["vSlot" + n].value })).filter((v) => v.date || v.slot),
+      visitContact: buyMode() ? "" : f.vContact.value.trim(),
       channels: { kakao: ch.includes("kakao"), sms: ch.includes("sms"), email: ch.includes("email") }, agree: f.agree.checked
     };
     try { data.src = JSON.parse(sessionStorage.getItem("bs_src") || "null"); } catch (_) {}
-    data.detail = [...(data.broker ? [`[소개] 소유주 동의: ${data.broker.consent}${data.broker.visit ? ` · 실물 확인: ${data.broker.visit}` : ""}`] : []), ...data.items.map((i) => `[${i.line || "라인 미정"}] ${i.name} × ${i.qty || "?"}대${i.year ? ` · ${i.year}년` : ""}${i.cap ? ` · ${i.cap}` : ""}`),
+    data.detail = [...(data.broker ? [`[소개] 소유주 동의: ${data.broker.consent}`] : []), ...data.items.map((i) => `[${i.line || "라인 미정"}] ${i.name} × ${i.qty || "?"}대${i.year ? ` · ${i.year}년` : ""}${i.cap ? ` · ${i.cap}` : ""}`),
       ...data.needs.map((i) => `[구함] ${i.name} × ${i.qty || "?"}대${i.spec ? ` (${i.spec})` : ""}`), f.detail.value.trim()].filter(Boolean).join("\n");
     // 빠진 칸: 그 칸으로 이동, 빨간 테두리, 바로 아래 안내 문구, 진동
     const need = (el, msg) => {
@@ -350,6 +362,17 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return need(f.email, "이메일 주소가 맞는지 확인해 주세요. (예: name@company.com)");
     if (!buyMode() && !f.sido.value) return need(f.sido, "기계가 있는 시·도를 골라 주세요.");
     if (!buyMode() && !f.sigungu.value.trim()) return need(f.sigungu, "기계가 있는 시·군·구를 적어 주세요. (예: 시흥시)");
+    if (!buyMode()) {
+      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      for (const n of [1, 2, 3]) {
+        const dt = f["vDate" + n], sl = f["vSlot" + n];
+        if (n === 1 && !dt.value) return need(dt, "현장 방문 1순위 날짜를 골라 주세요.");
+        if (n === 1 && !sl.value) return need(sl, "현장 방문 1순위 시간대를 골라 주세요.");
+        if (dt.value && dt.value < today) return need(dt, `${n}순위 날짜가 지난 날짜입니다. 오늘 이후로 골라 주세요.`);
+        if (dt.value && !sl.value) return need(sl, `${n}순위 시간대를 골라 주세요.`);
+        if (!dt.value && sl.value) return need(dt, `${n}순위 날짜를 골라 주세요.`);
+      }
+    }
     if (buyMode() ? !data.needs.length : !data.items.length) return buyMode() ? need($("#qNeedBox"), "필요한 설비를 한 줄 이상 적어 주세요.") : need($("#qItems"), "처리할 기계 이름과 수량을 한 줄 이상 적어 주세요.");
     if (!buyMode() && f.src.value === "직접") {
       const plates = shots.filter((x) => x.kind === "plate").length;
