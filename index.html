@@ -118,8 +118,16 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/><feComponentTransfer><feFuncA type="table" tableValues="0 .85 1"/></feComponentTransfer></filter>
+    <symbol id="brick" viewBox="0 0 32 32"><rect x="1" y="2" width="14" height="8"/><rect x="17" y="2" width="14" height="8"/><rect x="1" y="12" width="6" height="8"/><rect x="9" y="12" width="14" height="8"/><rect x="25" y="12" width="6" height="8"/><rect x="1" y="22" width="14" height="8"/><rect x="17" y="22" width="14" height="8"/></symbol>
+    <symbol id="seal" viewBox="0 0 120 120"><g filter="url(#ink)" fill="none" stroke="currentColor"><rect x="5" y="5" width="110" height="110" rx="14" stroke-width="6"/><rect x="15" y="15" width="90" height="90" rx="8" stroke-width="2"/></g><g filter="url(#ink)" fill="currentColor"><text x="60" y="72" text-anchor="middle" font-family="Georgia,'Noto Serif KR',serif" font-size="46" font-weight="700" letter-spacing="2">BR</text><text x="60" y="94" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="5">브릭스톤</text><rect x="34" y="28" width="52" height="3"/></g></symbol>
+  </defs>
+</svg>
+<div class="cbar" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/">BRICSTONES</a>
+  <a class="logo lg" href="/" aria-label="브릭스톤 BRICSTONES 홈"><svg class="lg-m" aria-hidden="true"><use href="#brick"/></svg><span class="lg-t"><b>BRICSTONES</b><small>브릭스톤</small></span></a>
   <nav class="nav" aria-label="주 메뉴"><a href="#services">서비스</a><a href="/market">시세·상세</a><a href="/market#cases">현장 기록</a><a href="/market#track">진행 조회</a></nav>
   <button class="btn" type="button" data-open-quote>30초 견적 →</button>
 </div></header>
@@ -145,9 +153,9 @@
   <div class="wrap hero-in">
     <div class="hero-row">
       <div>
-        <p class="eyebrow" style="color:var(--ink);margin:0 0 18px">For asset disposal managers · 매각 담당자를 위한 원스톱</p>
+        <p class="eyebrow" style="color:var(--ink);margin:0 0 18px">Every machine deserves a second run · 멈춘 설비를 다시 돈으로</p>
         <h1>비교견적, 업체 미팅, 눈치 싸움.<br>매각 담당자의 일, 브릭스톤이 대신합니다.</h1>
-        <p class="lead-h">매입처 5곳 이상의 경쟁 입찰을 브릭스톤이 운영하고, 결과표 한 장으로 결재까지 끝냅니다. 매각이 끝나면 적정가 검증 리포트를 드립니다.</p>
+        <p class="lead-h">여러 매입처의 입찰을 브릭스톤이 운영하고, 결과표 한 장으로 결재까지 끝냅니다. 매각이 끝나면 적정가 검증 리포트를 드립니다.</p>
         <div class="cta">
           <button class="btn fill" type="button" data-open-quote>무료 실사 신청</button>
           <a class="btn" href="#roles">담당자별 답변 보기</a>
@@ -155,23 +163,66 @@
       </div>
       <div class="idx">
         <div><b>1~3일</b> — 무료 가치분석 회신</div>
-        <div><b>5곳+</b> — 매입처 경쟁 입찰</div>
         <div><b>3일</b> — 통매각 입찰 마감</div>
         <div><b>1~3일</b> — 매각 확정 후 입금</div>
         <div><b>1~2주</b> — 실사부터 매각 완료</div>
       </div>
     </div>
     <div>
-      <div class="word" aria-hidden="true">BRICSTONES</div>
+      <div class="word" aria-hidden="true">BRICSTONES</div><svg class="seal seal-hero" aria-hidden="true"><use href="#seal"/></svg>
       <div class="word-ko">브릭스톤 · 중고기계 매입·공장 철거</div>
       <div class="hero-bar">
         <span>매각 대금으로 철거·정리 비용까지 상계합니다.</span>
         <a class="link" href="#" data-open-quote>견적은 30초면 됩니다 →</a>
       </div>
+      <aside class="vnote" aria-label="가치 분석 노트 1"><span class="vn-k">가치 분석 노트 <b>1</b>/6</span><p>시작은 명판 한 장입니다. 제조사·형식·연식을 먼저 확인하고, 같은 기종의 최근 거래 흐름과 맞춰 봅니다.</p></aside>
     </div>
   </div>
 </section>
 
+<div class="std-line" aria-label="브릭스톤 가치 분석 기준">
+  <div class="std-track">
+    <span><b>3가지 가치 구분</b> 정상 매각가 · 정상 청산가 · 급매 청산가</span><i>/</i>
+    <span><b>37종</b> 품목별 잔존가치 모델</span><i>/</i>
+    <span><b>실측</b> 가동시간 · 백래시 · 컨트롤러 기록</span><i>/</i>
+    <span><b>보정</b> 제조사 · 상태 등급 · 철거 난이도</span><i>/</i>
+    <span><b>원스톱</b> 위탁 매매 · 단계별 매각 · 철거 · 자산 회수</span><i>/</i>
+    <span class="std-end">철거로 끝내지 않고, 자산까지 돌려드립니다 — <a href="#report">평가서 미리보기 →</a></span><i>/</i>
+    <span aria-hidden="true"><b>3가지 가치 구분</b> 정상 매각가 · 정상 청산가 · 급매 청산가</span><i aria-hidden="true">/</i>
+    <span aria-hidden="true"><b>37종</b> 품목별 잔존가치 모델</span><i aria-hidden="true">/</i>
+    <span aria-hidden="true"><b>실측</b> 가동시간 · 백래시 · 컨트롤러 기록</span><i aria-hidden="true">/</i>
+    <span aria-hidden="true"><b>보정</b> 제조사 · 상태 등급 · 철거 난이도</span><i aria-hidden="true">/</i>
+    <span aria-hidden="true"><b>원스톱</b> 위탁 매매 · 단계별 매각 · 철거 · 자산 회수</span><i aria-hidden="true">/</i>
+    <span aria-hidden="true" class="std-end">철거로 끝내지 않고, 자산까지 돌려드립니다 — <a href="#report" tabindex="-1">평가서 미리보기 →</a></span>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="chap c01" id="ch01">
+  <div class="wrap chap-in">
+    <div class="plate" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="pl-n">No.01</span><span class="pl-ko">신뢰</span><span class="pl-en">Trust</span></div>
+    <p class="chap-line">돈이 움직이는 날부터 계약서에 정합니다.</p>
+  </div>
+</div>
 <section class="sec" id="settle-way">
   <style>
     #settle-way .sw3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -211,10 +262,10 @@
       <li><small>M3</small><b>매각 완료</b><p>매각가와 수수료가 적힌 매각 내역서를 드립니다.</p><span class="m">매각분 정산</span></li>
       <li><small>M4</small><b>원상복구 확인</b><p>부지 인도 확인서에 양측이 서명합니다.</p><span class="m">유보금 해제, 정산 종료</span></li>
     </ol>
+    <aside class="vnote" aria-label="가치 분석 노트 2"><span class="vn-k">가치 분석 노트 <b>2</b>/6</span><p>정상 매각가와 급매 청산가는 따로 계산합니다. 시간이 있을 때와 없을 때, 같은 기계의 값은 다릅니다.</p></aside>
     <div style="margin-top:44px;display:flex;gap:16px;flex-wrap:wrap"><button class="btn fill" type="button" data-open-quote>무료 실사 받고 정산표 먼저 보기</button><a class="link" href="/market#track">진행 조회 →</a></div>
   </div>
 </section>
-
 <section class="sec" id="roles" style="padding-top:0">
   <style>
     #roles .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
@@ -229,7 +280,7 @@
     @media (max-width:900px){#roles .qa{grid-template-columns:1fr}}
   </style>
   <div class="wrap">
-    <p class="eyebrow">Who are you?</p>
+    <p class="eyebrow">One team, every desk · 자리마다 다른 답</p>
     <h2 class="h2" style="margin:14px 0 28px">어느 자리에서 보고 계세요?<br>그 자리의 질문에만 답합니다.</h2>
     <div class="tabs" role="tablist">
       <button type="button" class="on" data-r="plant">공장·생산 담당</button>
@@ -243,7 +294,7 @@
       <div><b>진행은 어떻게 확인하나요?</b><p>반출할 때마다 공인 계근표와 사진을 보내드립니다.</p></div>
     </div>
     <div class="qa" data-r="buy">
-      <div><b>비교견적, 따로 받아야 하나요?</b><p>아니요. 매입처 5곳 이상의 경쟁 입찰을 저희가 운영합니다.</p></div>
+      <div><b>비교견적, 따로 받아야 하나요?</b><p>아니요. 여러 매입처의 입찰을 저희가 운영합니다.</p></div>
       <div><b>결재에는 무엇을 올리나요?</b><p>참여 수·최고가·차순위가가 적힌 입찰 결과표 한 장이면 됩니다.</p></div>
       <div><b>매각이 늘어지지 않나요?</b><p>통매각 입찰은 3일 안에 마감합니다.</p></div>
     </div>
@@ -258,24 +309,74 @@
       <div><b>공장 전체를 정리한다면요?</b><p>최저 매각액 보장과 선지급을 계약 단계에서 협의합니다.</p></div>
     </div>
     <div class="go"><button class="btn fill" type="button" data-open-quote>무료 실사 신청 (1~3일 내 가치분석)</button><a class="link" href="#settle-way">정산 방식 보기 →</a></div>
+    <aside class="vnote" aria-label="가치 분석 노트 3"><span class="vn-k">가치 분석 노트 <b>3</b>/6</span><p>가동시간이 짧다고 무조건 좋은 기계는 아닙니다. 전원 시간과 가동 시간을 함께 보고, 기록이 서로 맞지 않으면 보수적으로 봅니다.</p></aside>
   </div>
   <script>
     (function(){var r=document.getElementById('roles');r.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.r;r.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});r.querySelectorAll('.qa').forEach(function(q){q.classList.toggle('on',q.dataset.r===k)})})})})();
   </script>
 </section>
-
-<section class="sec" style="padding-bottom:0">
-  <div class="wrap">
-    <p class="eyebrow">When to call</p>
-    <h2 class="h2" style="margin:14px 0 40px">이럴 때 연락 주세요</h2>
-    <div class="cases">
-      <div><span class="num" style="color:var(--muted)">CASE 1</span><b>노후 라인 하나만 정리</b><p>5개 라인 중 구식이 된 1개 라인을 비울 때. 기계는 매각하고, 그 구역만 부분 철거·반출합니다. 그 자리에 들일 중고설비도 구해 드립니다.</p></div>
-      <div><span class="num" style="color:var(--muted)">CASE 2</span><b>설비 교체·증설 후 남은 장비</b><p>새 설비를 들이고 남은 기존 기계, 창고에 쌓인 유휴 장비를 시세대로 처분합니다.</p></div>
-      <div><span class="num" style="color:var(--muted)">CASE 3</span><b>공장 이전·폐업 정리</b><p>설비 전체 매각부터 건물 철거·원상복구까지, 매각 대금으로 비용을 상계합니다.</p></div>
+<div class="boltband" aria-hidden="false"><img src="/img/brand/g_bolt_brass.jpg" alt="BRICSTONES가 새겨진 황동 볼트" loading="lazy"></div>
+<div class="chap c02" id="ch02">
+  <div class="wrap chap-in">
+    <div class="plate" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="pl-n">No.02</span><span class="pl-ko">확신</span><span class="pl-en">Conviction</span></div>
+    <p class="chap-line">값에는 근거가 붙어야 합니다.</p>
+  </div>
+</div>
+<section class="sec light" id="report">
+  <div class="wrap rp-wrap">
+    <div class="rp-copy">
+      <p class="eyebrow">철거 전에, 가치부터</p>
+      <h2 class="rp-h">팔기 전에, 얼마짜리인지<br>근거부터 받아 보세요.</h2>
+      <p>브릭스톤은 기계를 무게로 보지 않습니다. 국제 설비평가에서 쓰는 세 가지 가치 구분으로, 지금 팔면 얼마인지와 서두르면 얼마인지를 나눠서 드립니다.</p>
+      <p>평가서에는 품목별 잔존가치, 실측 기록, 보정 사유가 한 장에 담깁니다. 본사 보고나 결재에 그대로 쓰시면 됩니다.</p>
+      <figure class="vline" aria-label="같은 기계, 파는 방식에 따른 값의 차이(예시 그림)">
+        <svg viewBox="0 0 520 210" role="img">
+          <line x1="20" y1="180" x2="500" y2="180" class="ax"/>
+          <path class="ln-w" d="M20 40 C 120 60, 170 150, 260 168 S 420 172, 500 172"/>
+          <path class="ln-v" d="M20 40 C 140 46, 240 62, 330 70 S 450 78, 500 80"/>
+          <circle cx="500" cy="80" r="6" class="dot-v"/><circle cx="500" cy="172" r="5" class="dot-w"/>
+          <text x="20" y="28" class="tl">멈춘 날의 기계</text>
+          <text x="492" y="64" text-anchor="end" class="tv">기록으로 팔 때 · 평가 가치</text>
+          <text x="492" y="160" text-anchor="end" class="tw">무게로 팔 때 · 고철값</text>
+          <text x="20" y="200" class="tl">명판 확인</text><text x="260" y="200" text-anchor="middle" class="tl">가동기록 실측</text><text x="500" y="200" text-anchor="end" class="tl">매각</text>
+        </svg>
+        <figcaption>예시 그림입니다. 실제 값은 품목과 상태에 따라 평가서에서 드립니다.</figcaption>
+      </figure>
+      <button class="btn dark fill" type="button" data-open-quote>내 설비 평가서 받기</button>
+      <p class="rp-note">평가서는 매각 판단을 돕는 시장 의견이며, 법정 감정평가가 아닙니다.</p>
     </div>
+    <figure class="rp-doc" aria-label="평가서 예시 일부">
+      <div class="rp-top"><span>BRICSTONES · 설비 가치 분석서</span><span>No. BS-예시</span></div>
+      <div class="rp-item"><b>CNC 선반</b><span>2018년식 · 10인치 · 1대</span></div>
+      <table class="rp-val">
+        <tr><th>정상 매각가</th><td><s class="bl">0,000,000원</s></td></tr>
+        <tr><th>정상 청산가</th><td><s class="bl">0,000,000원</s></td></tr>
+        <tr><th>급매 청산가</th><td><s class="bl">0,000,000원</s></td></tr>
+      </table>
+      <ul class="rp-chk">
+        <li class="ok">명판·제조사 확인</li>
+        <li class="ok">컨트롤러 전원·가동 시간</li>
+        <li class="ok">백래시 보정값</li>
+        <li class="ok">외관·누유 상태</li>
+        <li class="bl">잔존가치 산정 근거</li>
+        <li class="bl">상태 등급 보정</li>
+        <li class="bl">철거·반출 비용 상계</li>
+        <li class="bl">매입처 수요 판단</li>
+      </ul>
+      <p class="rp-more">+ 나머지 항목과 금액은 평가서에서 공개됩니다</p>
+      <svg class="seal seal-doc" aria-hidden="true"><use href="#seal"/></svg>
+    </figure>
   </div>
 </section>
-
+<section class="sec" id="trust">
+  <div class="wrap">
+    <p class="eyebrow">Proof, not promises · 약속 대신 기록</p>
+    <h2 class="h2" style="margin:14px 0 40px">숫자와 서류로 보여드립니다</h2>
+    <div class="stats" id="stats"></div>
+    <div class="badges" id="badges"></div>
+    <p class="note" style="color:var(--muted);margin-top:14px">계근표 · 폐기물 전자인계서(올바로) · 세금계산서를 모든 현장에 발행합니다.</p>
+  </div>
+</section>
 <section class="sec" id="reward" style="padding-top:0" hidden>
   <div class="wrap">
     <div class="rw">
@@ -298,19 +399,24 @@
     </div>
   </div>
 </section>
-
-<section class="sec" id="trust">
-  <div class="wrap">
-    <p class="eyebrow">Trust</p>
-    <h2 class="h2" style="margin:14px 0 40px">숫자와 서류로 보여드립니다</h2>
-    <div class="stats" id="stats"></div>
-    <div class="badges" id="badges"></div>
-    <p class="note" style="color:var(--muted);margin-top:14px">계근표 · 폐기물 전자인계서(올바로) · 세금계산서를 모든 현장에 발행합니다.</p>
+<div class="chap c03" id="ch03">
+  <div class="wrap chap-in">
+    <div class="plate" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="pl-n">No.03</span><span class="pl-ko">매력</span><span class="pl-en">Second run</span></div>
+    <p class="chap-line">멈춘 기계는 다른 곳에서 다시 돕니다.</p>
+  </div>
+</div>
+<section class="run-band" id="second-run" aria-label="두 번째 가동">
+  <video class="run-v" muted loop playsinline preload="none" poster="/img/run-poster.jpg" data-src="/media/run.mp4" data-src-m="/media/run_m.mp4"></video>
+  <div class="run-in wrap">
+    <p class="eyebrow">Second run · 두 번째 가동</p>
+    <p class="run-h">멈춘 기계에<br>두 번째 가동을.</p>
+    <p class="run-s">국내에서 멈춘 설비를 평가하고, 다음 주인에게 넘겨, 매각 대금으로 돌려드립니다.</p>
+    <aside class="vnote" aria-label="가치 분석 노트 4"><span class="vn-k">가치 분석 노트 <b>4</b>/6</span><p>국내 수요가 적은 기종은 해외 수요까지 넣어 봅니다. 고철 무게만으로 값을 정하지 않습니다.</p></aside>
   </div>
 </section>
-
 <section class="sec" id="services" style="padding-top:0">
   <div class="wrap">
+    <p class="eyebrow" style="margin:0 0 10px">From shutdown to second run · 멈춘 날부터 다시 도는 날까지</p>
     <div class="band"><h2 class="h2">기계 매각부터 철거까지, 한 팀이 끝냅니다</h2><a class="link" href="/market#categories">매입 품목·평가 기준 →</a></div>
     <div class="svc">
       <a href="/market#categories"><img src="/img/laser-cutting.jpg" alt="가동 중인 레이저 절단기" loading="lazy"><div class="cap"><span class="eyebrow" style="color:var(--ink)">01</span><b>중고기계 매각·처분</b><span style="font-size:14px;opacity:.85">노후 라인·유휴 설비를 시세대로 매입</span></div></a>
@@ -338,7 +444,40 @@
     </div>
   </div>
 </section>
-
+<div class="cbar thin" aria-hidden="true"></div>
+<div class="slg" aria-label="브릭스톤 슬로건">
+  <div class="slg-t"><span>무게로 팔지 마세요</span><span class="o">약속 대신 기록</span><span>1톤을 1밀리로 다룹니다</span><span class="o">철거 전에, 가치부터</span><span>국내에서 멈춘 기계, 해외에서 다시</span><span class="o">멈춘 기계에 두 번째 가동을</span><span aria-hidden="true">무게로 팔지 마세요</span><span class="o" aria-hidden="true">약속 대신 기록</span><span aria-hidden="true">1톤을 1밀리로 다룹니다</span><span class="o" aria-hidden="true">철거 전에, 가치부터</span><span aria-hidden="true">국내에서 멈춘 기계, 해외에서 다시</span><span class="o" aria-hidden="true">멈춘 기계에 두 번째 가동을</span></div>
+</div>
+<section class="mat" aria-label="브릭스톤 브랜드 이미지">
+  <div class="wrap">
+    <p class="mat-h">쇠에 새기고, 탱크에 쓰고, 싣고 나갑니다.</p>
+    <div class="mat-g">
+      <figure class="m1"><img src="/img/brand/g_truck.jpg" alt="브릭스톤 트레일러에 실린 대형 설비" loading="lazy"></figure>
+      <figure class="m2"><img src="/img/brand/g_bolt_br.jpg" alt="BR이 새겨진 볼트" loading="lazy"></figure>
+      <figure class="m3"><img src="/img/brand/g_bar.jpg" alt="BRICSTONES가 각인된 강철 바" loading="lazy"></figure>
+      <figure class="m4"><img src="/img/brand/g_tanks.jpg" alt="BRICSTONES 레터링 저장탱크" loading="lazy"></figure>
+    </div>
+    <p class="mat-n">브랜드 이미지(연출)</p>
+  </div>
+</section>
+<div class="chap c04" id="ch04">
+  <div class="wrap chap-in">
+    <div class="plate" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="pl-n">No.04</span><span class="pl-ko">궁금</span><span class="pl-en">Your machine</span></div>
+    <p class="chap-line">내 기계는 지금 얼마일까요.</p>
+  </div>
+</div>
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap">
+    <p class="eyebrow">Before it stops, before you sell · 멈추기 전에, 팔기 전에</p>
+    <h2 class="h2" style="margin:14px 0 40px">이럴 때 연락 주세요</h2>
+    <div class="cases">
+      <div><span class="num" style="color:var(--muted)">CASE 1</span><b>노후 라인 하나만 정리</b><p>5개 라인 중 구식이 된 1개 라인을 비울 때. 기계는 매각하고, 그 구역만 부분 철거·반출합니다. 그 자리에 들일 중고설비도 구해 드립니다.</p></div>
+      <div><span class="num" style="color:var(--muted)">CASE 2</span><b>설비 교체·증설 후 남은 장비</b><p>새 설비를 들이고 남은 기존 기계, 창고에 쌓인 유휴 장비를 시세대로 처분합니다.</p></div>
+      <div><span class="num" style="color:var(--muted)">CASE 3</span><b>공장 이전·폐업 정리</b><p>설비 전체 매각부터 건물 철거·원상복구까지, 매각 대금으로 비용을 상계합니다.</p></div>
+    </div>
+    <aside class="vnote" aria-label="가치 분석 노트 5"><span class="vn-k">가치 분석 노트 <b>5</b>/6</span><p>백래시 보정값과 컨트롤러 기록은 전원이 살아 있을 때 확인해야 정확합니다. 기계를 끄기 전에 연락 주세요.</p></aside>
+  </div>
+</section>
 <section class="sec light">
   <div class="wrap duo" id="duo">
     <div id="mapCol">
@@ -359,18 +498,47 @@
     </div>
   </div>
 </section>
-
 <section class="parks" aria-label="출장 매입 가능 주요 산업단지">
   <div class="wrap"><p class="eyebrow" style="margin:0 0 14px">Industrial parks we visit · 수도권 우선, 규모 순</p></div>
   <div class="tk-lab">수도권</div><div class="tk"><div class="tk-in"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>시흥</b> 시화국가산단·시화MTV</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>안산</b> 반월국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>인천</b> 남동국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>평택</b> 포승국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>인천</b> 주안국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>파주</b> LCD 일반산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>인천</b> 서부일반산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>인천</b> 부평국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>김포</b> 학운일반산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>화성</b> 향남제약산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>화성</b> 마도일반산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>성남</b> 성남일반산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>서울</b> G밸리(서울디지털산단)</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>시흥</b> 시화국가산단·시화MTV</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>안산</b> 반월국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>인천</b> 남동국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>평택</b> 포승국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>인천</b> 주안국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>파주</b> LCD 일반산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>인천</b> 서부일반산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>인천</b> 부평국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>김포</b> 학운일반산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>화성</b> 향남제약산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>화성</b> 마도일반산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>성남</b> 성남일반산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>서울</b> G밸리(서울디지털산단)</span></div></div>
   <div class="tk-lab">전국</div><div class="tk"><div class="tk-in"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>울산</b> 미포·온산국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>여수</b> 여수국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>창원</b> 창원국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>구미</b> 구미국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>포항</b> 포항철강산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>광양</b> 광양국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>영암</b> 대불국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>천안·아산</b> 일반산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>청주</b> 오송·오창산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>군산</b> 군산국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>울산</b> 미포·온산국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>여수</b> 여수국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>창원</b> 창원국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>구미</b> 구미국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>포항</b> 포항철강산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>광양</b> 광양국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>영암</b> 대불국가산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>천안·아산</b> 일반산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>청주</b> 오송·오창산단</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15V7l4 2.5V7l4 2.5V3h2v12H1zm12 0V1h2v14h-2z" fill="currentColor"/></svg><b>군산</b> 군산국가산단</span></div></div>
 </section>
 <section class="buyers-net" aria-label="해외 매각 네트워크">
-  <div class="wrap"><p class="eyebrow" style="margin:0 0 14px">Overseas buyer network · 해외 바이어</p>
-  <ul class="flags"><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#00732f"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#000"/><rect width="8" height="20" fill="#ff0000"/></svg><span>두바이</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#da251d"/><polygon points="15.00,4.80 16.29,8.52 20.23,8.60 17.09,10.98 18.23,14.75 15.00,12.50 11.77,14.75 12.91,10.98 9.77,8.60 13.71,8.52" fill="#ff0"/></svg><span>베트남</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#de2910"/><polygon points="5.00,2.00 5.71,4.03 7.85,4.07 6.14,5.37 6.76,7.43 5.00,6.20 3.24,7.43 3.86,5.37 2.15,4.07 4.29,4.03" fill="#ffde00"/><polygon points="10.00,1.00 10.24,1.68 10.95,1.69 10.38,2.12 10.59,2.81 10.00,2.40 9.41,2.81 9.62,2.12 9.05,1.69 9.76,1.68" fill="#ffde00"/><polygon points="12.00,3.00 12.24,3.68 12.95,3.69 12.38,4.12 12.59,4.81 12.00,4.40 11.41,4.81 11.62,4.12 11.05,3.69 11.76,3.68" fill="#ffde00"/><polygon points="12.00,6.00 12.24,6.68 12.95,6.69 12.38,7.12 12.59,7.81 12.00,7.40 11.41,7.81 11.62,7.12 11.05,6.69 11.76,6.68" fill="#ffde00"/><polygon points="10.00,8.00 10.24,8.68 10.95,8.69 10.38,9.12 10.59,9.81 10.00,9.40 9.41,9.81 9.62,9.12 9.05,8.69 9.76,8.68" fill="#ffde00"/></svg><span>중국</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#ff9933"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.3" fill="none" stroke="#000080" stroke-width=".7"/></svg><span>인도</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#01411c"/><rect width="7.5" height="20" fill="#fff"/><circle cx="19" cy="10" r="5" fill="#fff"/><circle cx="20.6" cy="8.9" r="4.2" fill="#01411c"/><polygon points="22.30,6.00 22.68,7.08 23.82,7.11 22.91,7.80 23.24,8.89 22.30,8.24 21.36,8.89 21.69,7.80 20.78,7.11 21.92,7.08" fill="#fff"/></svg><span>파키스탄</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#dc143c"/></svg><span>폴란드</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><span>미국</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg><span>독일</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#ae1c28"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#21468b"/></svg><span>네덜란드</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg><span>이탈리아</span></li></ul></div>
+  <div class="wrap"><p class="eyebrow" style="margin:0 0 14px">Local yard, global buyers · 국내에서 멈춘 기계, 해외에서 다시</p>
+  <ul class="flags"><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#00732f"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#000"/><rect width="8" height="20" fill="#ff0000"/></svg><span>두바이</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#da251d"/><polygon points="15.00,4.80 16.29,8.52 20.23,8.60 17.09,10.98 18.23,14.75 15.00,12.50 11.77,14.75 12.91,10.98 9.77,8.60 13.71,8.52" fill="#ff0"/></svg><span>베트남</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#de2910"/><polygon points="5.00,2.00 5.71,4.03 7.85,4.07 6.14,5.37 6.76,7.43 5.00,6.20 3.24,7.43 3.86,5.37 2.15,4.07 4.29,4.03" fill="#ffde00"/><polygon points="10.00,1.00 10.24,1.68 10.95,1.69 10.38,2.12 10.59,2.81 10.00,2.40 9.41,2.81 9.62,2.12 9.05,1.69 9.76,1.68" fill="#ffde00"/><polygon points="12.00,3.00 12.24,3.68 12.95,3.69 12.38,4.12 12.59,4.81 12.00,4.40 11.41,4.81 11.62,4.12 11.05,3.69 11.76,3.68" fill="#ffde00"/><polygon points="12.00,6.00 12.24,6.68 12.95,6.69 12.38,7.12 12.59,7.81 12.00,7.40 11.41,7.81 11.62,7.12 11.05,6.69 11.76,6.68" fill="#ffde00"/><polygon points="10.00,8.00 10.24,8.68 10.95,8.69 10.38,9.12 10.59,9.81 10.00,9.40 9.41,9.81 9.62,9.12 9.05,8.69 9.76,8.68" fill="#ffde00"/></svg><span>중국</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#ff9933"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.3" fill="none" stroke="#000080" stroke-width=".7"/></svg><span>인도</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#01411c"/><rect width="7.5" height="20" fill="#fff"/><circle cx="19" cy="10" r="5" fill="#fff"/><circle cx="20.6" cy="8.9" r="4.2" fill="#01411c"/><polygon points="22.30,6.00 22.68,7.08 23.82,7.11 22.91,7.80 23.24,8.89 22.30,8.24 21.36,8.89 21.69,7.80 20.78,7.11 21.92,7.08" fill="#fff"/></svg><span>파키스탄</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#dc143c"/></svg><span>폴란드</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><span>미국</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg><span>독일</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#ae1c28"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#21468b"/></svg><span>네덜란드</span></li><li><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg><span>이탈리아</span></li></ul>
+  <aside class="vnote" aria-label="가치 분석 노트 6"><span class="vn-k">가치 분석 노트 <b>6</b>/6</span><p>철거 난이도도 값에 들어갑니다. 반출 경로, 중량, 해체 시간을 보고 철거비를 매각 대금에서 상계합니다. <a href="#report">나머지 기준은 평가서에서 공개됩니다 →</a></p></aside></div>
   <div class="tk-lab">해외 바이어</div><div class="tk"><div class="tk-in"><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><b>미국</b> Equip***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><b>미국</b> Federal Equipm***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><b>미국</b> Perry Vi***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><b>미국</b> Hilco Industr***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#ae1c28"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#21468b"/></svg><b>네덜란드</b> Hilco Industrial Acquisiti***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg><b>독일</b> Asset-Tr***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg><b>독일</b> Surp***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><b>미국</b> FabExcha***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg><b>이탈리아</b> SDI Fabsurp***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><b>미국</b> Capovani Broth***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#ff9933"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.3" fill="none" stroke="#000080" stroke-width=".7"/></svg><b>인도</b> Bhavya Machine To***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#ff9933"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.3" fill="none" stroke="#000080" stroke-width=".7"/></svg><b>인도</b> Marvel Machine To***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#da251d"/><polygon points="15,4.5 16.4,8.8 20.9,8.8 17.3,11.4 18.6,15.7 15,13.1 11.4,15.7 12.7,11.4 9.1,8.8 13.6,8.8" fill="#ff0"/></svg><b>베트남</b> An Khang ***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#da251d"/><polygon points="15,4.5 16.4,8.8 20.9,8.8 17.3,11.4 18.6,15.7 15,13.1 11.4,15.7 12.7,11.4 9.1,8.8 13.6,8.8" fill="#ff0"/></svg><b>베트남</b> VCM Gr***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><b>미국</b> Equip***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><b>미국</b> Federal Equipm***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><b>미국</b> Perry Vi***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><b>미국</b> Hilco Industr***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#ae1c28"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#21468b"/></svg><b>네덜란드</b> Hilco Industrial Acquisiti***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg><b>독일</b> Asset-Tr***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg><b>독일</b> Surp***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><b>미국</b> FabExcha***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg><b>이탈리아</b> SDI Fabsurp***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect y="0.00" width="30" height="1.54" fill="#b22234"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="3.08" width="30" height="1.54" fill="#b22234"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="6.15" width="30" height="1.54" fill="#b22234"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="9.23" width="30" height="1.54" fill="#b22234"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="12.31" width="30" height="1.54" fill="#b22234"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="15.38" width="30" height="1.54" fill="#b22234"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect y="18.46" width="30" height="1.54" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg><b>미국</b> Capovani Broth***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#ff9933"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.3" fill="none" stroke="#000080" stroke-width=".7"/></svg><b>인도</b> Bhavya Machine To***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#ff9933"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.3" fill="none" stroke="#000080" stroke-width=".7"/></svg><b>인도</b> Marvel Machine To***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#da251d"/><polygon points="15,4.5 16.4,8.8 20.9,8.8 17.3,11.4 18.6,15.7 15,13.1 11.4,15.7 12.7,11.4 9.1,8.8 13.6,8.8" fill="#ff0"/></svg><b>베트남</b> An Khang ***</span><span><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#da251d"/><polygon points="15,4.5 16.4,8.8 20.9,8.8 17.3,11.4 18.6,15.7 15,13.1 11.4,15.7 12.7,11.4 9.1,8.8 13.6,8.8" fill="#ff0"/></svg><b>베트남</b> VCM Gr***</span></div></div>
   <div class="wrap"><p class="bn-note">국내에서 안 팔리는 설비도 해외 매입처에 함께 제안합니다. 업체명 일부는 가립니다.</p></div>
 </section>
+<div class="boltband" aria-hidden="false"><img src="/img/brand/g_bolt_iso.jpg" alt="BRICSTONES가 새겨진 강철 볼트" loading="lazy"></div>
+<section class="sec connect" id="connect">
+  <div class="wrap cn-in">
+    <div>
+      <div class="plate sm c05" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="pl-n">No.05</span><span class="pl-ko">연결</span><span class="pl-en">Connect</span></div>
+      <h2 class="cn-h">기계를 끄기 전에,<br>먼저 연락 주세요.</h2>
+      <p class="cn-s">전원이 살아 있을 때 컨트롤러 기록과 백래시를 읽어야 값이 정확합니다. 사진 세 장과 방문 희망 날짜만 남겨 주시면 담당자가 일정을 확정해 드립니다.</p>
+      <div class="cn-b">
+        <button class="btn fill" type="button" data-open-quote>30초 견적 넣기</button>
+        <a class="btn" href="tel:010-5441-4594">전화 010-5441-4594</a>
+        <a class="btn ghost" href="#report">평가서 예시 보기</a>
+      </div>
+    </div>
+    <figure class="nameplate" aria-label="브릭스톤 연락처">
+      <i></i><i></i><i></i><i></i>
+      <div class="np-top"><b>BRICSTONES</b><span>브릭스톤</span></div>
+      <dl>
+        <dt>업무</dt><dd>매각 · 철거 · 자산 회수 · 해외 수출</dd>
+        <dt>전화</dt><dd>010-5441-4594</dd>
+        <dt>웹</dt><dd>bricstones.com</dd>
+        <dt>회신</dt><dd>무료 가치분석 1~3일</dd>
+      </dl>
+      <p class="np-foot">Every machine deserves a second run.</p>
+      <svg class="seal seal-np" aria-hidden="true"><use href="#seal"/></svg>
+    </figure>
+  </div>
+</section>
+
+<div class="cbar" aria-hidden="true"></div>
 <footer class="foot"><div class="wrap"></div></footer>
 
 <script src="/js/config.js"></script>

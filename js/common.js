@@ -407,8 +407,30 @@
   if (foot) {
     const c = S.company || {};
     foot.innerHTML = `
-      <div><b style="font-family:var(--disp);letter-spacing:.32em">BRICSTONES</b><p style="margin:10px 0 0">중고기계 매각·처분 · 라인 정리·공장 철거 · 폐전선·고철 회수</p></div>
+      <div class="ft-brand"><span class="lg"><svg class="lg-m" aria-hidden="true"><use href="#brick"/></svg><span class="lg-t"><b>BRICSTONES</b><small>브릭스톤</small></span></span><svg class="seal seal-ft" aria-hidden="true"><use href="#seal"/></svg><p style="margin:14px 0 0">중고기계 매각·처분 · 라인 정리·공장 철거 · 폐전선·고철 회수</p></div>
       <div>전화 <a href="tel:${tel}" class="num" style="color:var(--ink)">${esc(S.phone)}</a><br>${esc(S.email)}</div>
       <div>${esc(c.name)}${c.ceo ? ` · 대표 ${esc(c.ceo)}` : ""}<br>${c.bizNo ? `사업자등록번호 ${esc(c.bizNo)}<br>` : ""}${c.address ? esc(c.address) + "<br>" : ""}<a class="link" href="/privacy">개인정보처리방침</a> · <a class="link" href="/en" lang="en">English · Overseas buyers</a>${S.youtube ? ` · <a class="link" href="${esc(S.youtube)}" target="_blank" rel="noopener">YouTube</a>` : ""}</div>`;
   }
+})();
+
+// 두 번째 가동 영상 띠: 화면에 들어오면 영상 재생 + 흑백 → 컬러
+(() => {
+  const band = document.getElementById("second-run"); if (!band) return;
+  const v = band.querySelector("video");
+  const on = () => {
+    if (!v.src) { v.src = matchMedia("(max-width:700px)").matches ? v.dataset.srcM : v.dataset.src; }
+    v.play().catch(() => {});
+    setTimeout(() => band.classList.add("on"), 400);
+  };
+  if (!("IntersectionObserver" in window)) return on();
+  const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { on(); } else { band.classList.remove("on"); v.pause(); } }); }, { threshold: 0.45 });
+  io.observe(band);
+})();
+
+// 가안: 값의 갈림길 그림 — 화면에 들어오면 선이 그려짐
+(() => {
+  const f = document.querySelector(".vline"); if (!f) return;
+  if (!("IntersectionObserver" in window)) return f.classList.add("on");
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { f.classList.add("on"); io.disconnect(); } }), { threshold: 0.5 });
+  io.observe(f);
 })();
