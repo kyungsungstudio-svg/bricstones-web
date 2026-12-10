@@ -20,6 +20,13 @@ window.SITE = {
   },
   aiChat: false,                 // AI 상담창 — true 로 바꾸면 다시 보입니다
   youtube: "https://www.youtube.com/@bricstones",
+  // 바닥글 위 SNS 버튼 — 주소를 넣으면 버튼이 나타납니다 (null 이면 숨김)
+  social: {
+    youtube: "https://www.youtube.com/@bricstones",
+    instagram: null,   // 예: "https://www.instagram.com/아이디"
+    x: null,           // 예: "https://x.com/아이디"
+    blog: null         // 예: "https://blog.naver.com/아이디"
+  },
   messaging: { kakao: false, sms: false },
 
   // 기기 등록 보상 — 금액을 정하면 적어 주세요. null 이면 금액 없이 "보상 지급"으로만 표시됩니다.

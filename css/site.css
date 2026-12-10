@@ -305,3 +305,12 @@ button,input,select,textarea{font:inherit;color:inherit}
     linear-gradient(-45deg,transparent 44%,rgba(0,0,0,.55) 45% 55%,transparent 56%),
     radial-gradient(circle at 35% 30%,#ffffff,#b9bec3 55%,#7d8287 100%);
   box-shadow:0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(0,0,0,.25)}
+
+/* 바닥글 위 SNS 버튼 */
+.sns{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:26px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.sns-h{margin:0;font-size:15px;color:var(--ink);font-weight:600}
+.sns-l{display:flex;gap:10px;flex-wrap:wrap}
+.sns-b{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.28);color:var(--ink);text-decoration:none;font-size:14px;transition:background .2s,border-color .2s,color .2s}
+.sns-b svg{width:20px;height:20px}
+.sns-b:hover,.sns-b:focus-visible{background:var(--c1);border-color:var(--c1);color:#000}
+@media (max-width:700px){.sns{flex-direction:column;align-items:flex-start}.sns-b{padding:0 14px}}

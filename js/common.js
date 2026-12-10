@@ -296,24 +296,41 @@
   }));
   $("#qThumbs").addEventListener("click", (e) => { const fl = !e.target.closest("[data-rm]") && e.target.closest("[data-flip]"); if (fl) { const x = shots[Number(fl.dataset.flip)]; if (x) { x.kind = x.kind === "plate" ? "photo" : "plate"; drawShots(); } return; } const b = e.target.closest("[data-rm]"); if (!b) return; const [x] = shots.splice(Number(b.dataset.rm), 1); URL.revokeObjectURL(x.url); drawShots(); });
   const toDataUrl = (blob) => new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+  // 사진 올리기: ① 저장소에 바로 올리기 → 안 된 사진은 ② 한 장씩 서버를 거쳐 올리기 → 그래도 0장이면 ③ 앞 3장만 예전 방식
   async function uploadShots(onStep) {
-    if (!shots.length) return { paths: [], legacy: [] };
+    if (!shots.length) return { paths: [], legacy: [], lost: 0 };
+    const n = shots.length, got = new Array(n).fill(null);
+    let done = 0; const step = () => onStep(Math.min(++done, n), n);
+    const pool = async (jobs, width) => { const q = jobs.slice(); const run = async () => { while (q.length) { try { await q.shift()(); } catch (_) {} } }; await Promise.all(Array.from({ length: width }, run)); };
+    // ① 직접 올리기
     try {
       const r = await fetch("/api/upload", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kinds: shots.map((x) => x.kind) }) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.ok) throw new Error("no-storage");
-      const paths = []; let done = 0;
-      const queue = j.items.map((it, i) => async () => {
-        const put = await fetch(it.url, { method: "PUT", headers: { "Content-Type": "image/jpeg", "x-upsert": "true" }, body: shots[i].blob });
-        if (put.ok) paths.push(it.path); onStep(++done, shots.length);
-      });
-      const run = async () => { while (queue.length) { try { await queue.shift()(); } catch (_) { onStep(++done, shots.length); } } };
-      await Promise.all([run(), run(), run()]);
-      return { paths: paths.sort(), legacy: [] };
-    } catch (_) {
-      // 저장소 직접 올리기가 안 되면 앞의 3장만 예전 방식으로 함께 보냄
-      return { paths: [], legacy: await Promise.all(shots.slice(0, 3).map((x) => toDataUrl(x.blob))) };
+      if (r.ok && j.ok && Array.isArray(j.items)) {
+        await pool(j.items.map((it, i) => async () => {
+          try { const put = await fetch(it.url, { method: "PUT", headers: { "Content-Type": "image/jpeg", "x-upsert": "true" }, body: shots[i].blob }); if (put.ok) { got[i] = it.path; step(); } } catch (_) {}
+        }), 3);
+      }
+    } catch (_) {}
+    // ② 남은 사진은 한 장씩 서버로 (같은 폴더 이름 사용)
+    const miss = got.map((p, i) => (p ? -1 : i)).filter((i) => i >= 0);
+    if (miss.length) {
+      const first = got.find(Boolean);
+      const fid = first ? first.split("/")[2] : [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("");
+      await pool(miss.map((i) => async () => {
+        for (let t = 0; t < 2 && !got[i]; t++) {
+          try {
+            const r = await fetch("/api/photo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fid, i: i + 1, kind: shots[i].kind, data: await toDataUrl(shots[i].blob) }) });
+            const j = await r.json().catch(() => ({})); if (r.ok && j.ok && j.path) got[i] = j.path;
+          } catch (_) {}
+        }
+        step();
+      }), 2);
     }
+    const paths = got.filter(Boolean).sort();
+    if (paths.length) return { paths, legacy: [], lost: n - paths.length };
+    // ③ 둘 다 안 되면 앞의 3장만 예전 방식으로 함께 보냄
+    return { paths: [], legacy: await Promise.all(shots.slice(0, 3).map((x) => toDataUrl(x.blob))), lost: Math.max(0, n - 3) };
   }
   $('#quoteForm [name="email"]').addEventListener("input", (e) => {
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.target.value.trim())) $('#quoteForm [value="email"]').checked = true;
@@ -395,7 +412,7 @@
         return `<li>${lab[k]}: ${s === "sent" ? "보냈습니다" : s === "fallback" ? "카카오톡이 안 되면 문자로 보내드립니다" : s === "sms_instead" ? "문자로 대신 보냈습니다" : "담당자가 직접 연락드립니다"}</li>`;
       }).join("");
       fireConversion();
-      show(`<b style="font-size:18px">접수되었습니다.</b>${j.receiptNo ? `<p style="margin:8px 0 0">접수번호 <b class="num" style="font-size:20px">${esc(j.receiptNo)}</b><br><span class="note">시세 페이지의 ‘진행 조회’에서 이 번호와 휴대폰 번호로 확인하실 수 있습니다.</span></p>` : ""}<ul style="margin:10px 0 0;padding-left:18px;font-size:14px">${lines}</ul>`);
+      show(`<b style="font-size:18px">접수되었습니다.</b>${j.receiptNo ? `<p style="margin:8px 0 0">접수번호 <b class="num" style="font-size:20px">${esc(j.receiptNo)}</b><br><span class="note">시세 페이지의 ‘진행 조회’에서 이 번호와 휴대폰 번호로 확인하실 수 있습니다.</span></p>` : ""}<ul style="margin:10px 0 0;padding-left:18px;font-size:14px">${lines}</ul>${up.lost ? `<p style="margin:10px 0 0;color:#b5461d;font-size:14px">사진 ${up.lost}장은 올라가지 않았습니다. 빠진 사진은 카카오톡이나 문자(<a class="link" href="tel:${tel}">${esc(S.phone)}</a>)로 접수번호와 함께 보내 주세요.</p>` : ""}`);
       f.reset(); shots.forEach((x) => URL.revokeObjectURL(x.url)); shots = []; drawShots(); $("#qItems").innerHTML = ""; addItem(); $("#qNeeds").innerHTML = ""; addNeed(); syncMode(); const k0 = f.querySelector('[name="ch"][value="kakao"]') || f.querySelector('[name="ch"][value="sms"]'); if (k0) k0.checked = true;
     } catch (err) {
       show(`<b>전송하지 못했습니다.</b><p style="margin:6px 0 0">${esc(err.message && err.message.length < 80 ? err.message : "잠시 후 다시 시도해 주세요.")} 급하시면 <a class="link" href="tel:${tel}">${esc(S.phone)}</a>로 전화 주세요.</p>`);
@@ -406,7 +423,14 @@
   const foot = $(".foot .wrap");
   if (foot) {
     const c = S.company || {};
-    foot.innerHTML = `
+    const SO = S.social || {}, IC = {
+      youtube:['YouTube','<path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z" fill="currentColor"/>'],
+      instagram:['Instagram','<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/>'],
+      x:['X','<path d="M4 4h4.6l4 5.6L17.4 4H20l-6.2 7.2L20.4 20h-4.6l-4.4-6-5 6H3.8l6.6-7.6z" fill="currentColor"/>'],
+      blog:['블로그','<rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 13h10M7 17h6" stroke="currentColor" stroke-width="2"/>']
+    };
+    const sns = Object.keys(IC).filter(k => SO[k]).map(k => `<a class="sns-b" href="${esc(SO[k])}" target="_blank" rel="noopener" aria-label="브릭스톤 ${IC[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k][1]}</svg><span>${IC[k][0]}</span></a>`).join("");
+    foot.innerHTML = (sns ? `<div class="sns"><p class="sns-h">브릭스톤 채널</p><div class="sns-l">${sns}</div></div>` : "") + `
       <div class="ft-brand"><span class="lg"><svg class="lg-m" aria-hidden="true"><use href="#brick"/></svg><span class="lg-t"><b>BRICSTONES</b><small>브릭스톤</small></span></span><svg class="seal seal-ft" aria-hidden="true"><use href="#seal"/></svg><p style="margin:14px 0 0">중고기계 매각·처분 · 라인 정리·공장 철거 · 폐전선·고철 회수</p></div>
       <div>전화 <a href="tel:${tel}" class="num" style="color:var(--ink)">${esc(S.phone)}</a><br>${esc(S.email)}</div>
       <div>${esc(c.name)}${c.ceo ? ` · 대표 ${esc(c.ceo)}` : ""}<br>${c.bizNo ? `사업자등록번호 ${esc(c.bizNo)}<br>` : ""}${c.address ? esc(c.address) + "<br>" : ""}<a class="link" href="/privacy">개인정보처리방침</a> · <a class="link" href="/en" lang="en">English · Overseas buyers</a>${S.youtube ? ` · <a class="link" href="${esc(S.youtube)}" target="_blank" rel="noopener">YouTube</a>` : ""}</div>`;
